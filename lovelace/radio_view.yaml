@@ -1,0 +1,1296 @@
+# Vista "Rádio" (dashboard em modo sections), exportada do HA a 16/12/2026.
+# Como usar: Dashboard > Editar > Adicionar vista > ⋮ Editar em YAML > colar este conteúdo.
+# Precisa de custom:button-card (Marketplace/HACS) e dos logótipos em /config/www/radio_logo/.
+# Entidades a trocar pelas tuas: media_player.googlehome, media_player.google_home_mini,
+# media_player.grupo_sala, media_player.nesthub875f_5 (usa Procurar e substituir).
+title: Rádio
+path: radio
+icon: mdi:radio
+type: sections
+max_columns: 3
+subview: false
+header:
+  layout: responsive
+  badges_position: bottom
+  badges_wrap: scroll
+badges:
+- type: entity
+  entity: media_player.googlehome
+  name: Sala
+  show_name: true
+  color: green
+  visibility:
+  - condition: state
+    entity: media_player.googlehome
+    state: playing
+- type: entity
+  entity: media_player.google_home_mini
+  name: Sala Mini
+  show_name: true
+  color: green
+  visibility:
+  - condition: state
+    entity: media_player.google_home_mini
+    state: playing
+- type: entity
+  entity: media_player.grupo_sala
+  name: Grupo Sala
+  show_name: true
+  color: green
+  visibility:
+  - condition: state
+    entity: media_player.grupo_sala
+    state: playing
+- type: entity
+  entity: media_player.nesthub875f_5
+  name: Suíte
+  show_name: true
+  color: green
+  visibility:
+  - condition: state
+    entity: media_player.nesthub875f_5
+    state: playing
+sections:
+- type: grid
+  cards:
+  - type: heading
+    heading: A tocar
+    heading_style: title
+    icon: mdi:radio
+  - type: vertical-stack
+    cards:
+    - type: custom:button-card
+      entity: media_player.googlehome
+      triggers_update:
+      - sensor.comercial_music
+      - sensor.comercial_artist
+      - sensor.comercial_album_cover
+      - sensor.vodafone_music
+      - sensor.vodafone_artist
+      - sensor.vodafone_album_cover
+      - sensor.m80_music
+      - sensor.m80_artist
+      - sensor.m80_album_cover
+      - sensor.rfm_music
+      - sensor.rfm_artist
+      - sensor.rfm_album_cover
+      - sensor.nova_era_music
+      - sensor.nova_era_artist
+      - sensor.nova_era_album_cover
+      - sensor.cidadefm_music
+      - sensor.cidadefm_artist
+      - sensor.cidadefm_album_cover
+      - sensor.megahits_music
+      - sensor.megahits_artist
+      - sensor.megahits_album_cover
+      - sensor.antena_3_music
+      - sensor.antena_3_artist
+      - sensor.antena_3_album_cover
+      - sensor.antena_1_music
+      - sensor.antena_1_artist
+      - sensor.antena_1_album_cover
+      - sensor.tsf_geral
+      show_icon: false
+      show_name: false
+      show_state: false
+      show_label: false
+      tap_action:
+        action: none
+      custom_fields:
+        bg: '[[[ const P=states[''media_player.googlehome'']||{attributes:{}}; const id=String((P.attributes||{}).media_content_id||'''').toLowerCase(); const S=[[''comercial'',''Rádio Comercial'',''/local/radio_logo/Logo_radio_comercial.png'',''comercial''],[''batida'',''Batida FM'',''/local/radio_logo/logo_vodafone_fm.png'',''vodafone''],[''m80'',''M80'',''/local/radio_logo/logo_m_80.png'',''m80''],[''rfm'',''RFM'',''/local/radio_logo/logo_rfm.png'',''rfm''],[''radio.com.pt'',''Nova Era'',''/local/radio_logo/logo_nova_era.png'',''nova_era''],[''cidade'',''Cidade FM'',''/local/radio_logo/logo_cidade.png'',''cidadefm''],[''mega_hits'',''Mega Hits'',''/local/radio_logo/logo_megahits.png'',''megahits''],[''antena3'',''Antena 3'',''/local/radio_logo/logo_antena3.png'',''antena_3''],[''antena1'',''Antena 1'',''/local/radio_logo/logo_antena1.png'',''antena_1''],[''tsf'',''TSF'',''/local/radio_logo/logo_radio_tsf.png'',''tsf''],[''antena280a'',''Antena 2'',''https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/3-363718101410.png?q=10&v=3&w=275'',''''],[''renascenca'',''Rádio Renascença'',''https://rrsite-images.azureedge.net/favicon/apple-touch-icon.png'','''']]; const st=S.find(x=>id.indexOf(x[0])>=0)||null; const g=e=>(states[e]||{}).state; const bad=v=>!v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0; const k=st?st[3]:''''; const mus=k?g(k===''tsf''?''sensor.tsf_geral'':''sensor.''+k+''_music''):''''; const art=(k&&k!==''tsf'')?g(''sensor.''+k+''_artist''):''''; const cv=k?g(''sensor.''+k+''_album_cover''):''''; const okc=!!cv&&cv.indexOf(''http'')===0&&!/\.(svg|ico)(\?|$)/i.test(cv); return okc?''<img src="''+cv+''" style="width:100%;height:100%;object-fit:cover;filter:blur(28px) saturate(1.3);opacity:.35;transform:scale(1.3)">'':''''; ]]]'
+        cover: '[[[ const P=states[''media_player.googlehome'']||{attributes:{}}; const id=String((P.attributes||{}).media_content_id||'''').toLowerCase(); const S=[[''comercial'',''Rádio Comercial'',''/local/radio_logo/Logo_radio_comercial.png'',''comercial''],[''batida'',''Batida FM'',''/local/radio_logo/logo_vodafone_fm.png'',''vodafone''],[''m80'',''M80'',''/local/radio_logo/logo_m_80.png'',''m80''],[''rfm'',''RFM'',''/local/radio_logo/logo_rfm.png'',''rfm''],[''radio.com.pt'',''Nova Era'',''/local/radio_logo/logo_nova_era.png'',''nova_era''],[''cidade'',''Cidade FM'',''/local/radio_logo/logo_cidade.png'',''cidadefm''],[''mega_hits'',''Mega Hits'',''/local/radio_logo/logo_megahits.png'',''megahits''],[''antena3'',''Antena 3'',''/local/radio_logo/logo_antena3.png'',''antena_3''],[''antena1'',''Antena 1'',''/local/radio_logo/logo_antena1.png'',''antena_1''],[''tsf'',''TSF'',''/local/radio_logo/logo_radio_tsf.png'',''tsf''],[''antena280a'',''Antena 2'',''https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/3-363718101410.png?q=10&v=3&w=275'',''''],[''renascenca'',''Rádio Renascença'',''https://rrsite-images.azureedge.net/favicon/apple-touch-icon.png'','''']]; const st=S.find(x=>id.indexOf(x[0])>=0)||null; const g=e=>(states[e]||{}).state; const bad=v=>!v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0; const k=st?st[3]:''''; const mus=k?g(k===''tsf''?''sensor.tsf_geral'':''sensor.''+k+''_music''):''''; const art=(k&&k!==''tsf'')?g(''sensor.''+k+''_artist''):''''; const cv=k?g(''sensor.''+k+''_album_cover''):''''; const okc=!!cv&&cv.indexOf(''http'')===0&&!/\.(svg|ico)(\?|$)/i.test(cv); const src=okc?cv:(st?st[2]:''''); return src?''<img src="''+src+''" style="width:96px;height:96px;border-radius:16px;object-fit:''+(okc?''cover'':''contain'')+'';background:#fff">'':''<ha-icon icon="mdi:radio" style="--mdc-icon-size:48px"></ha-icon>''; ]]]'
+        info: '[[[ const P=states[''media_player.googlehome'']||{attributes:{}}; const id=String((P.attributes||{}).media_content_id||'''').toLowerCase(); const S=[[''comercial'',''Rádio Comercial'',''/local/radio_logo/Logo_radio_comercial.png'',''comercial''],[''batida'',''Batida FM'',''/local/radio_logo/logo_vodafone_fm.png'',''vodafone''],[''m80'',''M80'',''/local/radio_logo/logo_m_80.png'',''m80''],[''rfm'',''RFM'',''/local/radio_logo/logo_rfm.png'',''rfm''],[''radio.com.pt'',''Nova Era'',''/local/radio_logo/logo_nova_era.png'',''nova_era''],[''cidade'',''Cidade FM'',''/local/radio_logo/logo_cidade.png'',''cidadefm''],[''mega_hits'',''Mega Hits'',''/local/radio_logo/logo_megahits.png'',''megahits''],[''antena3'',''Antena 3'',''/local/radio_logo/logo_antena3.png'',''antena_3''],[''antena1'',''Antena 1'',''/local/radio_logo/logo_antena1.png'',''antena_1''],[''tsf'',''TSF'',''/local/radio_logo/logo_radio_tsf.png'',''tsf''],[''antena280a'',''Antena 2'',''https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/3-363718101410.png?q=10&v=3&w=275'',''''],[''renascenca'',''Rádio Renascença'',''https://rrsite-images.azureedge.net/favicon/apple-touch-icon.png'','''']]; const st=S.find(x=>id.indexOf(x[0])>=0)||null; const g=e=>(states[e]||{}).state; const bad=v=>!v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0; const k=st?st[3]:''''; const mus=k?g(k===''tsf''?''sensor.tsf_geral'':''sensor.''+k+''_music''):''''; const art=(k&&k!==''tsf'')?g(''sensor.''+k+''_artist''):''''; const cv=k?g(''sensor.''+k+''_album_cover''):''''; const okc=!!cv&&cv.indexOf(''http'')===0&&!/\.(svg|ico)(\?|$)/i.test(cv); const t=bad(mus)?''Em direto'':mus; const a=bad(art)?'''':art; const nm=st?st[1]:''Rádio''; const lg=t.length>24; return ''<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">''+(st?''<img src="''+st[2]+''" style="height:22px;max-width:70px;object-fit:contain;background:#fff;border-radius:6px;padding:2px 4px">'':'''')+''<span style="font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85">''+nm+''</span><span class="mxeq"><i></i><i></i><i></i></span></div><div style="overflow:hidden;white-space:nowrap"><span class="''+(lg?''mxm'':'''')+''" style="display:inline-block;font-size:17px;font-weight:700''+(lg?'';padding-left:100%'':'''')+''">''+t+''</span></div>''+(a?''<div style="font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">''+a+''</div>'':'''')+''<div style="font-size:11px;opacity:.6;margin-top:4px">▶ Sala</div>''; ]]]'
+      styles:
+        card:
+        - min-height: 128px
+        - border-radius: 22px
+        - padding: 14px
+        - overflow: hidden
+        - position: relative
+        grid:
+        - grid-template-areas: '"cover info"'
+        - grid-template-columns: 96px 1fr
+        - column-gap: 14px
+        - align-items: center
+        custom_fields:
+          bg:
+          - position: absolute
+          - top: '0'
+          - left: '0'
+          - width: 100%
+          - height: 100%
+          - z-index: '0'
+          - pointer-events: none
+          cover:
+          - z-index: '1'
+          - width: 96px
+          info:
+          - z-index: '1'
+          - text-align: left
+          - min-width: '0'
+      extra_styles: '@keyframes mxm{0%{transform:translateX(0)}100%{transform:translateX(-100%)}} @keyframes mxeq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}} .mxm{animation:mxm 16s linear infinite} .mxeq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;margin-left:auto} .mxeq i{display:block;width:3px;height:100%;background:var(--primary-color);border-radius:2px;transform-origin:bottom;animation:mxeq 1s ease-in-out infinite} .mxeq i:nth-child(2){animation-delay:.25s} .mxeq i:nth-child(3){animation-delay:.5s} @media (prefers-reduced-motion:reduce){.mxm{animation:none;padding-left:0!important}.mxeq i{animation:none;transform:scaleY(.7)}}'
+    - type: tile
+      entity: media_player.googlehome
+      name: Sala · controlos
+      icon: mdi:speaker
+      features:
+      - type: media-player-playback
+      - type: media-player-volume-slider
+      hide_state: true
+    grid_options:
+      columns: full
+    visibility:
+    - condition: state
+      entity: media_player.googlehome
+      state: playing
+  - type: vertical-stack
+    cards:
+    - type: custom:button-card
+      entity: media_player.google_home_mini
+      triggers_update:
+      - sensor.comercial_music
+      - sensor.comercial_artist
+      - sensor.comercial_album_cover
+      - sensor.vodafone_music
+      - sensor.vodafone_artist
+      - sensor.vodafone_album_cover
+      - sensor.m80_music
+      - sensor.m80_artist
+      - sensor.m80_album_cover
+      - sensor.rfm_music
+      - sensor.rfm_artist
+      - sensor.rfm_album_cover
+      - sensor.nova_era_music
+      - sensor.nova_era_artist
+      - sensor.nova_era_album_cover
+      - sensor.cidadefm_music
+      - sensor.cidadefm_artist
+      - sensor.cidadefm_album_cover
+      - sensor.megahits_music
+      - sensor.megahits_artist
+      - sensor.megahits_album_cover
+      - sensor.antena_3_music
+      - sensor.antena_3_artist
+      - sensor.antena_3_album_cover
+      - sensor.antena_1_music
+      - sensor.antena_1_artist
+      - sensor.antena_1_album_cover
+      - sensor.tsf_geral
+      show_icon: false
+      show_name: false
+      show_state: false
+      show_label: false
+      tap_action:
+        action: none
+      custom_fields:
+        bg: '[[[ const P=states[''media_player.google_home_mini'']||{attributes:{}}; const id=String((P.attributes||{}).media_content_id||'''').toLowerCase(); const S=[[''comercial'',''Rádio Comercial'',''/local/radio_logo/Logo_radio_comercial.png'',''comercial''],[''batida'',''Batida FM'',''/local/radio_logo/logo_vodafone_fm.png'',''vodafone''],[''m80'',''M80'',''/local/radio_logo/logo_m_80.png'',''m80''],[''rfm'',''RFM'',''/local/radio_logo/logo_rfm.png'',''rfm''],[''radio.com.pt'',''Nova Era'',''/local/radio_logo/logo_nova_era.png'',''nova_era''],[''cidade'',''Cidade FM'',''/local/radio_logo/logo_cidade.png'',''cidadefm''],[''mega_hits'',''Mega Hits'',''/local/radio_logo/logo_megahits.png'',''megahits''],[''antena3'',''Antena 3'',''/local/radio_logo/logo_antena3.png'',''antena_3''],[''antena1'',''Antena 1'',''/local/radio_logo/logo_antena1.png'',''antena_1''],[''tsf'',''TSF'',''/local/radio_logo/logo_radio_tsf.png'',''tsf''],[''antena280a'',''Antena 2'',''https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/3-363718101410.png?q=10&v=3&w=275'',''''],[''renascenca'',''Rádio Renascença'',''https://rrsite-images.azureedge.net/favicon/apple-touch-icon.png'','''']]; const st=S.find(x=>id.indexOf(x[0])>=0)||null; const g=e=>(states[e]||{}).state; const bad=v=>!v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0; const k=st?st[3]:''''; const mus=k?g(k===''tsf''?''sensor.tsf_geral'':''sensor.''+k+''_music''):''''; const art=(k&&k!==''tsf'')?g(''sensor.''+k+''_artist''):''''; const cv=k?g(''sensor.''+k+''_album_cover''):''''; const okc=!!cv&&cv.indexOf(''http'')===0&&!/\.(svg|ico)(\?|$)/i.test(cv); return okc?''<img src="''+cv+''" style="width:100%;height:100%;object-fit:cover;filter:blur(28px) saturate(1.3);opacity:.35;transform:scale(1.3)">'':''''; ]]]'
+        cover: '[[[ const P=states[''media_player.google_home_mini'']||{attributes:{}}; const id=String((P.attributes||{}).media_content_id||'''').toLowerCase(); const S=[[''comercial'',''Rádio Comercial'',''/local/radio_logo/Logo_radio_comercial.png'',''comercial''],[''batida'',''Batida FM'',''/local/radio_logo/logo_vodafone_fm.png'',''vodafone''],[''m80'',''M80'',''/local/radio_logo/logo_m_80.png'',''m80''],[''rfm'',''RFM'',''/local/radio_logo/logo_rfm.png'',''rfm''],[''radio.com.pt'',''Nova Era'',''/local/radio_logo/logo_nova_era.png'',''nova_era''],[''cidade'',''Cidade FM'',''/local/radio_logo/logo_cidade.png'',''cidadefm''],[''mega_hits'',''Mega Hits'',''/local/radio_logo/logo_megahits.png'',''megahits''],[''antena3'',''Antena 3'',''/local/radio_logo/logo_antena3.png'',''antena_3''],[''antena1'',''Antena 1'',''/local/radio_logo/logo_antena1.png'',''antena_1''],[''tsf'',''TSF'',''/local/radio_logo/logo_radio_tsf.png'',''tsf''],[''antena280a'',''Antena 2'',''https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/3-363718101410.png?q=10&v=3&w=275'',''''],[''renascenca'',''Rádio Renascença'',''https://rrsite-images.azureedge.net/favicon/apple-touch-icon.png'','''']]; const st=S.find(x=>id.indexOf(x[0])>=0)||null; const g=e=>(states[e]||{}).state; const bad=v=>!v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0; const k=st?st[3]:''''; const mus=k?g(k===''tsf''?''sensor.tsf_geral'':''sensor.''+k+''_music''):''''; const art=(k&&k!==''tsf'')?g(''sensor.''+k+''_artist''):''''; const cv=k?g(''sensor.''+k+''_album_cover''):''''; const okc=!!cv&&cv.indexOf(''http'')===0&&!/\.(svg|ico)(\?|$)/i.test(cv); const src=okc?cv:(st?st[2]:''''); return src?''<img src="''+src+''" style="width:96px;height:96px;border-radius:16px;object-fit:''+(okc?''cover'':''contain'')+'';background:#fff">'':''<ha-icon icon="mdi:radio" style="--mdc-icon-size:48px"></ha-icon>''; ]]]'
+        info: '[[[ const P=states[''media_player.google_home_mini'']||{attributes:{}}; const id=String((P.attributes||{}).media_content_id||'''').toLowerCase(); const S=[[''comercial'',''Rádio Comercial'',''/local/radio_logo/Logo_radio_comercial.png'',''comercial''],[''batida'',''Batida FM'',''/local/radio_logo/logo_vodafone_fm.png'',''vodafone''],[''m80'',''M80'',''/local/radio_logo/logo_m_80.png'',''m80''],[''rfm'',''RFM'',''/local/radio_logo/logo_rfm.png'',''rfm''],[''radio.com.pt'',''Nova Era'',''/local/radio_logo/logo_nova_era.png'',''nova_era''],[''cidade'',''Cidade FM'',''/local/radio_logo/logo_cidade.png'',''cidadefm''],[''mega_hits'',''Mega Hits'',''/local/radio_logo/logo_megahits.png'',''megahits''],[''antena3'',''Antena 3'',''/local/radio_logo/logo_antena3.png'',''antena_3''],[''antena1'',''Antena 1'',''/local/radio_logo/logo_antena1.png'',''antena_1''],[''tsf'',''TSF'',''/local/radio_logo/logo_radio_tsf.png'',''tsf''],[''antena280a'',''Antena 2'',''https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/3-363718101410.png?q=10&v=3&w=275'',''''],[''renascenca'',''Rádio Renascença'',''https://rrsite-images.azureedge.net/favicon/apple-touch-icon.png'','''']]; const st=S.find(x=>id.indexOf(x[0])>=0)||null; const g=e=>(states[e]||{}).state; const bad=v=>!v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0; const k=st?st[3]:''''; const mus=k?g(k===''tsf''?''sensor.tsf_geral'':''sensor.''+k+''_music''):''''; const art=(k&&k!==''tsf'')?g(''sensor.''+k+''_artist''):''''; const cv=k?g(''sensor.''+k+''_album_cover''):''''; const okc=!!cv&&cv.indexOf(''http'')===0&&!/\.(svg|ico)(\?|$)/i.test(cv); const t=bad(mus)?''Em direto'':mus; const a=bad(art)?'''':art; const nm=st?st[1]:''Rádio''; const lg=t.length>24; return ''<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">''+(st?''<img src="''+st[2]+''" style="height:22px;max-width:70px;object-fit:contain;background:#fff;border-radius:6px;padding:2px 4px">'':'''')+''<span style="font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85">''+nm+''</span><span class="mxeq"><i></i><i></i><i></i></span></div><div style="overflow:hidden;white-space:nowrap"><span class="''+(lg?''mxm'':'''')+''" style="display:inline-block;font-size:17px;font-weight:700''+(lg?'';padding-left:100%'':'''')+''">''+t+''</span></div>''+(a?''<div style="font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">''+a+''</div>'':'''')+''<div style="font-size:11px;opacity:.6;margin-top:4px">▶ Sala Mini</div>''; ]]]'
+      styles:
+        card:
+        - min-height: 128px
+        - border-radius: 22px
+        - padding: 14px
+        - overflow: hidden
+        - position: relative
+        grid:
+        - grid-template-areas: '"cover info"'
+        - grid-template-columns: 96px 1fr
+        - column-gap: 14px
+        - align-items: center
+        custom_fields:
+          bg:
+          - position: absolute
+          - top: '0'
+          - left: '0'
+          - width: 100%
+          - height: 100%
+          - z-index: '0'
+          - pointer-events: none
+          cover:
+          - z-index: '1'
+          - width: 96px
+          info:
+          - z-index: '1'
+          - text-align: left
+          - min-width: '0'
+      extra_styles: '@keyframes mxm{0%{transform:translateX(0)}100%{transform:translateX(-100%)}} @keyframes mxeq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}} .mxm{animation:mxm 16s linear infinite} .mxeq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;margin-left:auto} .mxeq i{display:block;width:3px;height:100%;background:var(--primary-color);border-radius:2px;transform-origin:bottom;animation:mxeq 1s ease-in-out infinite} .mxeq i:nth-child(2){animation-delay:.25s} .mxeq i:nth-child(3){animation-delay:.5s} @media (prefers-reduced-motion:reduce){.mxm{animation:none;padding-left:0!important}.mxeq i{animation:none;transform:scaleY(.7)}}'
+    - type: tile
+      entity: media_player.google_home_mini
+      name: Sala Mini · controlos
+      icon: mdi:speaker-wireless
+      features:
+      - type: media-player-playback
+      - type: media-player-volume-slider
+      hide_state: true
+    grid_options:
+      columns: full
+    visibility:
+    - condition: state
+      entity: media_player.google_home_mini
+      state: playing
+  - type: vertical-stack
+    cards:
+    - type: custom:button-card
+      entity: media_player.grupo_sala
+      triggers_update:
+      - sensor.comercial_music
+      - sensor.comercial_artist
+      - sensor.comercial_album_cover
+      - sensor.vodafone_music
+      - sensor.vodafone_artist
+      - sensor.vodafone_album_cover
+      - sensor.m80_music
+      - sensor.m80_artist
+      - sensor.m80_album_cover
+      - sensor.rfm_music
+      - sensor.rfm_artist
+      - sensor.rfm_album_cover
+      - sensor.nova_era_music
+      - sensor.nova_era_artist
+      - sensor.nova_era_album_cover
+      - sensor.cidadefm_music
+      - sensor.cidadefm_artist
+      - sensor.cidadefm_album_cover
+      - sensor.megahits_music
+      - sensor.megahits_artist
+      - sensor.megahits_album_cover
+      - sensor.antena_3_music
+      - sensor.antena_3_artist
+      - sensor.antena_3_album_cover
+      - sensor.antena_1_music
+      - sensor.antena_1_artist
+      - sensor.antena_1_album_cover
+      - sensor.tsf_geral
+      show_icon: false
+      show_name: false
+      show_state: false
+      show_label: false
+      tap_action:
+        action: none
+      custom_fields:
+        bg: '[[[ const P=states[''media_player.grupo_sala'']||{attributes:{}}; const id=String((P.attributes||{}).media_content_id||'''').toLowerCase(); const S=[[''comercial'',''Rádio Comercial'',''/local/radio_logo/Logo_radio_comercial.png'',''comercial''],[''batida'',''Batida FM'',''/local/radio_logo/logo_vodafone_fm.png'',''vodafone''],[''m80'',''M80'',''/local/radio_logo/logo_m_80.png'',''m80''],[''rfm'',''RFM'',''/local/radio_logo/logo_rfm.png'',''rfm''],[''radio.com.pt'',''Nova Era'',''/local/radio_logo/logo_nova_era.png'',''nova_era''],[''cidade'',''Cidade FM'',''/local/radio_logo/logo_cidade.png'',''cidadefm''],[''mega_hits'',''Mega Hits'',''/local/radio_logo/logo_megahits.png'',''megahits''],[''antena3'',''Antena 3'',''/local/radio_logo/logo_antena3.png'',''antena_3''],[''antena1'',''Antena 1'',''/local/radio_logo/logo_antena1.png'',''antena_1''],[''tsf'',''TSF'',''/local/radio_logo/logo_radio_tsf.png'',''tsf''],[''antena280a'',''Antena 2'',''https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/3-363718101410.png?q=10&v=3&w=275'',''''],[''renascenca'',''Rádio Renascença'',''https://rrsite-images.azureedge.net/favicon/apple-touch-icon.png'','''']]; const st=S.find(x=>id.indexOf(x[0])>=0)||null; const g=e=>(states[e]||{}).state; const bad=v=>!v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0; const k=st?st[3]:''''; const mus=k?g(k===''tsf''?''sensor.tsf_geral'':''sensor.''+k+''_music''):''''; const art=(k&&k!==''tsf'')?g(''sensor.''+k+''_artist''):''''; const cv=k?g(''sensor.''+k+''_album_cover''):''''; const okc=!!cv&&cv.indexOf(''http'')===0&&!/\.(svg|ico)(\?|$)/i.test(cv); return okc?''<img src="''+cv+''" style="width:100%;height:100%;object-fit:cover;filter:blur(28px) saturate(1.3);opacity:.35;transform:scale(1.3)">'':''''; ]]]'
+        cover: '[[[ const P=states[''media_player.grupo_sala'']||{attributes:{}}; const id=String((P.attributes||{}).media_content_id||'''').toLowerCase(); const S=[[''comercial'',''Rádio Comercial'',''/local/radio_logo/Logo_radio_comercial.png'',''comercial''],[''batida'',''Batida FM'',''/local/radio_logo/logo_vodafone_fm.png'',''vodafone''],[''m80'',''M80'',''/local/radio_logo/logo_m_80.png'',''m80''],[''rfm'',''RFM'',''/local/radio_logo/logo_rfm.png'',''rfm''],[''radio.com.pt'',''Nova Era'',''/local/radio_logo/logo_nova_era.png'',''nova_era''],[''cidade'',''Cidade FM'',''/local/radio_logo/logo_cidade.png'',''cidadefm''],[''mega_hits'',''Mega Hits'',''/local/radio_logo/logo_megahits.png'',''megahits''],[''antena3'',''Antena 3'',''/local/radio_logo/logo_antena3.png'',''antena_3''],[''antena1'',''Antena 1'',''/local/radio_logo/logo_antena1.png'',''antena_1''],[''tsf'',''TSF'',''/local/radio_logo/logo_radio_tsf.png'',''tsf''],[''antena280a'',''Antena 2'',''https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/3-363718101410.png?q=10&v=3&w=275'',''''],[''renascenca'',''Rádio Renascença'',''https://rrsite-images.azureedge.net/favicon/apple-touch-icon.png'','''']]; const st=S.find(x=>id.indexOf(x[0])>=0)||null; const g=e=>(states[e]||{}).state; const bad=v=>!v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0; const k=st?st[3]:''''; const mus=k?g(k===''tsf''?''sensor.tsf_geral'':''sensor.''+k+''_music''):''''; const art=(k&&k!==''tsf'')?g(''sensor.''+k+''_artist''):''''; const cv=k?g(''sensor.''+k+''_album_cover''):''''; const okc=!!cv&&cv.indexOf(''http'')===0&&!/\.(svg|ico)(\?|$)/i.test(cv); const src=okc?cv:(st?st[2]:''''); return src?''<img src="''+src+''" style="width:96px;height:96px;border-radius:16px;object-fit:''+(okc?''cover'':''contain'')+'';background:#fff">'':''<ha-icon icon="mdi:radio" style="--mdc-icon-size:48px"></ha-icon>''; ]]]'
+        info: '[[[ const P=states[''media_player.grupo_sala'']||{attributes:{}}; const id=String((P.attributes||{}).media_content_id||'''').toLowerCase(); const S=[[''comercial'',''Rádio Comercial'',''/local/radio_logo/Logo_radio_comercial.png'',''comercial''],[''batida'',''Batida FM'',''/local/radio_logo/logo_vodafone_fm.png'',''vodafone''],[''m80'',''M80'',''/local/radio_logo/logo_m_80.png'',''m80''],[''rfm'',''RFM'',''/local/radio_logo/logo_rfm.png'',''rfm''],[''radio.com.pt'',''Nova Era'',''/local/radio_logo/logo_nova_era.png'',''nova_era''],[''cidade'',''Cidade FM'',''/local/radio_logo/logo_cidade.png'',''cidadefm''],[''mega_hits'',''Mega Hits'',''/local/radio_logo/logo_megahits.png'',''megahits''],[''antena3'',''Antena 3'',''/local/radio_logo/logo_antena3.png'',''antena_3''],[''antena1'',''Antena 1'',''/local/radio_logo/logo_antena1.png'',''antena_1''],[''tsf'',''TSF'',''/local/radio_logo/logo_radio_tsf.png'',''tsf''],[''antena280a'',''Antena 2'',''https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/3-363718101410.png?q=10&v=3&w=275'',''''],[''renascenca'',''Rádio Renascença'',''https://rrsite-images.azureedge.net/favicon/apple-touch-icon.png'','''']]; const st=S.find(x=>id.indexOf(x[0])>=0)||null; const g=e=>(states[e]||{}).state; const bad=v=>!v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0; const k=st?st[3]:''''; const mus=k?g(k===''tsf''?''sensor.tsf_geral'':''sensor.''+k+''_music''):''''; const art=(k&&k!==''tsf'')?g(''sensor.''+k+''_artist''):''''; const cv=k?g(''sensor.''+k+''_album_cover''):''''; const okc=!!cv&&cv.indexOf(''http'')===0&&!/\.(svg|ico)(\?|$)/i.test(cv); const t=bad(mus)?''Em direto'':mus; const a=bad(art)?'''':art; const nm=st?st[1]:''Rádio''; const lg=t.length>24; return ''<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">''+(st?''<img src="''+st[2]+''" style="height:22px;max-width:70px;object-fit:contain;background:#fff;border-radius:6px;padding:2px 4px">'':'''')+''<span style="font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85">''+nm+''</span><span class="mxeq"><i></i><i></i><i></i></span></div><div style="overflow:hidden;white-space:nowrap"><span class="''+(lg?''mxm'':'''')+''" style="display:inline-block;font-size:17px;font-weight:700''+(lg?'';padding-left:100%'':'''')+''">''+t+''</span></div>''+(a?''<div style="font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">''+a+''</div>'':'''')+''<div style="font-size:11px;opacity:.6;margin-top:4px">▶ Grupo Sala</div>''; ]]]'
+      styles:
+        card:
+        - min-height: 128px
+        - border-radius: 22px
+        - padding: 14px
+        - overflow: hidden
+        - position: relative
+        grid:
+        - grid-template-areas: '"cover info"'
+        - grid-template-columns: 96px 1fr
+        - column-gap: 14px
+        - align-items: center
+        custom_fields:
+          bg:
+          - position: absolute
+          - top: '0'
+          - left: '0'
+          - width: 100%
+          - height: 100%
+          - z-index: '0'
+          - pointer-events: none
+          cover:
+          - z-index: '1'
+          - width: 96px
+          info:
+          - z-index: '1'
+          - text-align: left
+          - min-width: '0'
+      extra_styles: '@keyframes mxm{0%{transform:translateX(0)}100%{transform:translateX(-100%)}} @keyframes mxeq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}} .mxm{animation:mxm 16s linear infinite} .mxeq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;margin-left:auto} .mxeq i{display:block;width:3px;height:100%;background:var(--primary-color);border-radius:2px;transform-origin:bottom;animation:mxeq 1s ease-in-out infinite} .mxeq i:nth-child(2){animation-delay:.25s} .mxeq i:nth-child(3){animation-delay:.5s} @media (prefers-reduced-motion:reduce){.mxm{animation:none;padding-left:0!important}.mxeq i{animation:none;transform:scaleY(.7)}}'
+    - type: tile
+      entity: media_player.grupo_sala
+      name: Grupo Sala · controlos
+      icon: mdi:speaker-multiple
+      features:
+      - type: media-player-playback
+      - type: media-player-volume-slider
+      hide_state: true
+    grid_options:
+      columns: full
+    visibility:
+    - condition: state
+      entity: media_player.grupo_sala
+      state: playing
+  - type: vertical-stack
+    cards:
+    - type: custom:button-card
+      entity: media_player.nesthub875f_5
+      triggers_update:
+      - sensor.comercial_music
+      - sensor.comercial_artist
+      - sensor.comercial_album_cover
+      - sensor.vodafone_music
+      - sensor.vodafone_artist
+      - sensor.vodafone_album_cover
+      - sensor.m80_music
+      - sensor.m80_artist
+      - sensor.m80_album_cover
+      - sensor.rfm_music
+      - sensor.rfm_artist
+      - sensor.rfm_album_cover
+      - sensor.nova_era_music
+      - sensor.nova_era_artist
+      - sensor.nova_era_album_cover
+      - sensor.cidadefm_music
+      - sensor.cidadefm_artist
+      - sensor.cidadefm_album_cover
+      - sensor.megahits_music
+      - sensor.megahits_artist
+      - sensor.megahits_album_cover
+      - sensor.antena_3_music
+      - sensor.antena_3_artist
+      - sensor.antena_3_album_cover
+      - sensor.antena_1_music
+      - sensor.antena_1_artist
+      - sensor.antena_1_album_cover
+      - sensor.tsf_geral
+      show_icon: false
+      show_name: false
+      show_state: false
+      show_label: false
+      tap_action:
+        action: none
+      custom_fields:
+        bg: '[[[ const P=states[''media_player.nesthub875f_5'']||{attributes:{}}; const id=String((P.attributes||{}).media_content_id||'''').toLowerCase(); const S=[[''comercial'',''Rádio Comercial'',''/local/radio_logo/Logo_radio_comercial.png'',''comercial''],[''batida'',''Batida FM'',''/local/radio_logo/logo_vodafone_fm.png'',''vodafone''],[''m80'',''M80'',''/local/radio_logo/logo_m_80.png'',''m80''],[''rfm'',''RFM'',''/local/radio_logo/logo_rfm.png'',''rfm''],[''radio.com.pt'',''Nova Era'',''/local/radio_logo/logo_nova_era.png'',''nova_era''],[''cidade'',''Cidade FM'',''/local/radio_logo/logo_cidade.png'',''cidadefm''],[''mega_hits'',''Mega Hits'',''/local/radio_logo/logo_megahits.png'',''megahits''],[''antena3'',''Antena 3'',''/local/radio_logo/logo_antena3.png'',''antena_3''],[''antena1'',''Antena 1'',''/local/radio_logo/logo_antena1.png'',''antena_1''],[''tsf'',''TSF'',''/local/radio_logo/logo_radio_tsf.png'',''tsf''],[''antena280a'',''Antena 2'',''https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/3-363718101410.png?q=10&v=3&w=275'',''''],[''renascenca'',''Rádio Renascença'',''https://rrsite-images.azureedge.net/favicon/apple-touch-icon.png'','''']]; const st=S.find(x=>id.indexOf(x[0])>=0)||null; const g=e=>(states[e]||{}).state; const bad=v=>!v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0; const k=st?st[3]:''''; const mus=k?g(k===''tsf''?''sensor.tsf_geral'':''sensor.''+k+''_music''):''''; const art=(k&&k!==''tsf'')?g(''sensor.''+k+''_artist''):''''; const cv=k?g(''sensor.''+k+''_album_cover''):''''; const okc=!!cv&&cv.indexOf(''http'')===0&&!/\.(svg|ico)(\?|$)/i.test(cv); return okc?''<img src="''+cv+''" style="width:100%;height:100%;object-fit:cover;filter:blur(28px) saturate(1.3);opacity:.35;transform:scale(1.3)">'':''''; ]]]'
+        cover: '[[[ const P=states[''media_player.nesthub875f_5'']||{attributes:{}}; const id=String((P.attributes||{}).media_content_id||'''').toLowerCase(); const S=[[''comercial'',''Rádio Comercial'',''/local/radio_logo/Logo_radio_comercial.png'',''comercial''],[''batida'',''Batida FM'',''/local/radio_logo/logo_vodafone_fm.png'',''vodafone''],[''m80'',''M80'',''/local/radio_logo/logo_m_80.png'',''m80''],[''rfm'',''RFM'',''/local/radio_logo/logo_rfm.png'',''rfm''],[''radio.com.pt'',''Nova Era'',''/local/radio_logo/logo_nova_era.png'',''nova_era''],[''cidade'',''Cidade FM'',''/local/radio_logo/logo_cidade.png'',''cidadefm''],[''mega_hits'',''Mega Hits'',''/local/radio_logo/logo_megahits.png'',''megahits''],[''antena3'',''Antena 3'',''/local/radio_logo/logo_antena3.png'',''antena_3''],[''antena1'',''Antena 1'',''/local/radio_logo/logo_antena1.png'',''antena_1''],[''tsf'',''TSF'',''/local/radio_logo/logo_radio_tsf.png'',''tsf''],[''antena280a'',''Antena 2'',''https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/3-363718101410.png?q=10&v=3&w=275'',''''],[''renascenca'',''Rádio Renascença'',''https://rrsite-images.azureedge.net/favicon/apple-touch-icon.png'','''']]; const st=S.find(x=>id.indexOf(x[0])>=0)||null; const g=e=>(states[e]||{}).state; const bad=v=>!v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0; const k=st?st[3]:''''; const mus=k?g(k===''tsf''?''sensor.tsf_geral'':''sensor.''+k+''_music''):''''; const art=(k&&k!==''tsf'')?g(''sensor.''+k+''_artist''):''''; const cv=k?g(''sensor.''+k+''_album_cover''):''''; const okc=!!cv&&cv.indexOf(''http'')===0&&!/\.(svg|ico)(\?|$)/i.test(cv); const src=okc?cv:(st?st[2]:''''); return src?''<img src="''+src+''" style="width:96px;height:96px;border-radius:16px;object-fit:''+(okc?''cover'':''contain'')+'';background:#fff">'':''<ha-icon icon="mdi:radio" style="--mdc-icon-size:48px"></ha-icon>''; ]]]'
+        info: '[[[ const P=states[''media_player.nesthub875f_5'']||{attributes:{}}; const id=String((P.attributes||{}).media_content_id||'''').toLowerCase(); const S=[[''comercial'',''Rádio Comercial'',''/local/radio_logo/Logo_radio_comercial.png'',''comercial''],[''batida'',''Batida FM'',''/local/radio_logo/logo_vodafone_fm.png'',''vodafone''],[''m80'',''M80'',''/local/radio_logo/logo_m_80.png'',''m80''],[''rfm'',''RFM'',''/local/radio_logo/logo_rfm.png'',''rfm''],[''radio.com.pt'',''Nova Era'',''/local/radio_logo/logo_nova_era.png'',''nova_era''],[''cidade'',''Cidade FM'',''/local/radio_logo/logo_cidade.png'',''cidadefm''],[''mega_hits'',''Mega Hits'',''/local/radio_logo/logo_megahits.png'',''megahits''],[''antena3'',''Antena 3'',''/local/radio_logo/logo_antena3.png'',''antena_3''],[''antena1'',''Antena 1'',''/local/radio_logo/logo_antena1.png'',''antena_1''],[''tsf'',''TSF'',''/local/radio_logo/logo_radio_tsf.png'',''tsf''],[''antena280a'',''Antena 2'',''https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/3-363718101410.png?q=10&v=3&w=275'',''''],[''renascenca'',''Rádio Renascença'',''https://rrsite-images.azureedge.net/favicon/apple-touch-icon.png'','''']]; const st=S.find(x=>id.indexOf(x[0])>=0)||null; const g=e=>(states[e]||{}).state; const bad=v=>!v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0; const k=st?st[3]:''''; const mus=k?g(k===''tsf''?''sensor.tsf_geral'':''sensor.''+k+''_music''):''''; const art=(k&&k!==''tsf'')?g(''sensor.''+k+''_artist''):''''; const cv=k?g(''sensor.''+k+''_album_cover''):''''; const okc=!!cv&&cv.indexOf(''http'')===0&&!/\.(svg|ico)(\?|$)/i.test(cv); const t=bad(mus)?''Em direto'':mus; const a=bad(art)?'''':art; const nm=st?st[1]:''Rádio''; const lg=t.length>24; return ''<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">''+(st?''<img src="''+st[2]+''" style="height:22px;max-width:70px;object-fit:contain;background:#fff;border-radius:6px;padding:2px 4px">'':'''')+''<span style="font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85">''+nm+''</span><span class="mxeq"><i></i><i></i><i></i></span></div><div style="overflow:hidden;white-space:nowrap"><span class="''+(lg?''mxm'':'''')+''" style="display:inline-block;font-size:17px;font-weight:700''+(lg?'';padding-left:100%'':'''')+''">''+t+''</span></div>''+(a?''<div style="font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">''+a+''</div>'':'''')+''<div style="font-size:11px;opacity:.6;margin-top:4px">▶ Suíte</div>''; ]]]'
+      styles:
+        card:
+        - min-height: 128px
+        - border-radius: 22px
+        - padding: 14px
+        - overflow: hidden
+        - position: relative
+        grid:
+        - grid-template-areas: '"cover info"'
+        - grid-template-columns: 96px 1fr
+        - column-gap: 14px
+        - align-items: center
+        custom_fields:
+          bg:
+          - position: absolute
+          - top: '0'
+          - left: '0'
+          - width: 100%
+          - height: 100%
+          - z-index: '0'
+          - pointer-events: none
+          cover:
+          - z-index: '1'
+          - width: 96px
+          info:
+          - z-index: '1'
+          - text-align: left
+          - min-width: '0'
+      extra_styles: '@keyframes mxm{0%{transform:translateX(0)}100%{transform:translateX(-100%)}} @keyframes mxeq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}} .mxm{animation:mxm 16s linear infinite} .mxeq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;margin-left:auto} .mxeq i{display:block;width:3px;height:100%;background:var(--primary-color);border-radius:2px;transform-origin:bottom;animation:mxeq 1s ease-in-out infinite} .mxeq i:nth-child(2){animation-delay:.25s} .mxeq i:nth-child(3){animation-delay:.5s} @media (prefers-reduced-motion:reduce){.mxm{animation:none;padding-left:0!important}.mxeq i{animation:none;transform:scaleY(.7)}}'
+    - type: tile
+      entity: media_player.nesthub875f_5
+      name: Suíte · controlos
+      icon: mdi:tablet
+      features:
+      - type: media-player-playback
+      - type: media-player-volume-slider
+      hide_state: true
+    grid_options:
+      columns: full
+    visibility:
+    - condition: state
+      entity: media_player.nesthub875f_5
+      state: playing
+  - type: markdown
+    content: Nada a tocar. Escolhe uma coluna e uma estação.
+    grid_options:
+      columns: full
+    visibility:
+    - condition: and
+      conditions:
+      - condition: state
+        entity: media_player.googlehome
+        state_not: playing
+      - condition: state
+        entity: media_player.google_home_mini
+        state_not: playing
+      - condition: state
+        entity: media_player.grupo_sala
+        state_not: playing
+      - condition: state
+        entity: media_player.nesthub875f_5
+        state_not: playing
+  - type: heading
+    heading: Tocar em
+    heading_style: subtitle
+    icon: mdi:speaker-wireless
+  - type: custom:button-card
+    entity: input_number.speaker_radio
+    name: Sala
+    icon: mdi:speaker
+    show_state: false
+    haptic: light
+    tap_action:
+      action: perform-action
+      perform_action: input_number.set_value
+      target:
+        entity_id: input_number.speaker_radio
+      data:
+        value: 1
+    styles:
+      card:
+      - height: 64px
+      - border-radius: 16px
+      - background: '[[[ return parseFloat(entity.state)==1 ? ''var(--primary-color)'' : ''var(--secondary-background-color)''; ]]]'
+      - color: '[[[ return parseFloat(entity.state)==1 ? ''#fff'' : ''var(--primary-text-color)''; ]]]'
+      icon:
+      - width: 24px
+      - color: '[[[ return parseFloat(entity.state)==1 ? ''#fff'' : ''var(--primary-text-color)''; ]]]'
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 3
+  - type: custom:button-card
+    entity: input_number.speaker_radio
+    name: Sala Mini
+    icon: mdi:speaker-wireless
+    show_state: false
+    haptic: light
+    tap_action:
+      action: perform-action
+      perform_action: input_number.set_value
+      target:
+        entity_id: input_number.speaker_radio
+      data:
+        value: 2
+    styles:
+      card:
+      - height: 64px
+      - border-radius: 16px
+      - background: '[[[ return parseFloat(entity.state)==2 ? ''var(--primary-color)'' : ''var(--secondary-background-color)''; ]]]'
+      - color: '[[[ return parseFloat(entity.state)==2 ? ''#fff'' : ''var(--primary-text-color)''; ]]]'
+      icon:
+      - width: 24px
+      - color: '[[[ return parseFloat(entity.state)==2 ? ''#fff'' : ''var(--primary-text-color)''; ]]]'
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 3
+  - type: custom:button-card
+    entity: input_number.speaker_radio
+    name: Grupo Sala
+    icon: mdi:speaker-multiple
+    show_state: false
+    haptic: light
+    tap_action:
+      action: perform-action
+      perform_action: input_number.set_value
+      target:
+        entity_id: input_number.speaker_radio
+      data:
+        value: 3
+    styles:
+      card:
+      - height: 64px
+      - border-radius: 16px
+      - background: '[[[ return parseFloat(entity.state)==3 ? ''var(--primary-color)'' : ''var(--secondary-background-color)''; ]]]'
+      - color: '[[[ return parseFloat(entity.state)==3 ? ''#fff'' : ''var(--primary-text-color)''; ]]]'
+      icon:
+      - width: 24px
+      - color: '[[[ return parseFloat(entity.state)==3 ? ''#fff'' : ''var(--primary-text-color)''; ]]]'
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 3
+  - type: custom:button-card
+    entity: input_number.speaker_radio
+    name: Suíte
+    icon: mdi:tablet
+    show_state: false
+    haptic: light
+    tap_action:
+      action: perform-action
+      perform_action: input_number.set_value
+      target:
+        entity_id: input_number.speaker_radio
+      data:
+        value: 4
+    styles:
+      card:
+      - height: 64px
+      - border-radius: 16px
+      - background: '[[[ return parseFloat(entity.state)==4 ? ''var(--primary-color)'' : ''var(--secondary-background-color)''; ]]]'
+      - color: '[[[ return parseFloat(entity.state)==4 ? ''#fff'' : ''var(--primary-text-color)''; ]]]'
+      icon:
+      - width: 24px
+      - color: '[[[ return parseFloat(entity.state)==4 ? ''#fff'' : ''var(--primary-text-color)''; ]]]'
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 3
+  - show_name: true
+    show_icon: true
+    show_state: false
+    layout: vertical
+    haptic: light
+    styles:
+      card:
+      - height: 64px
+      - border-radius: 16px
+      - padding: 6px
+      - background: var(--secondary-background-color)
+      icon:
+      - width: 24px
+      - color: var(--primary-text-color)
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    type: custom:button-card
+    name: Parar
+    icon: mdi:stop
+    tap_action:
+      action: perform-action
+      perform_action: media_player.media_stop
+      target:
+        entity_id:
+        - media_player.googlehome
+        - media_player.google_home_mini
+        - media_player.grupo_sala
+        - media_player.nesthub875f_5
+    grid_options:
+      columns: full
+    visibility:
+    - condition: or
+      conditions:
+      - condition: state
+        entity: media_player.googlehome
+        state: playing
+      - condition: state
+        entity: media_player.google_home_mini
+        state: playing
+      - condition: state
+        entity: media_player.grupo_sala
+        state: playing
+      - condition: state
+        entity: media_player.nesthub875f_5
+        state: playing
+- type: grid
+  column_span: 2
+  cards:
+  - type: heading
+    heading: Estações
+    heading_style: title
+    icon: mdi:radio-tower
+  - type: custom:button-card
+    name: Comercial
+    show_name: true
+    show_entity_picture: true
+    entity_picture: /local/radio_logo/Logo_radio_comercial.png
+    triggers_update:
+    - media_player.googlehome
+    - media_player.google_home_mini
+    - media_player.grupo_sala
+    - media_player.nesthub875f_5
+    - input_number.speaker_radio
+    tap_action:
+      action: call-service
+      service: '[[[ const s=parseFloat(states[''input_number.speaker_radio''].state); return ''script.radio_comercial_'' + (s==1?''sala'':(s==2?''sala_mini'':(s==3?''sala_grupo'':''quarto''))); ]]]'
+    haptic: light
+    styles:
+      card:
+      - height: 96px
+      - border-radius: 18px
+      - padding: 8px
+      - background: '#ffffff'
+      - color: '#222'
+      - outline: '[[[ return [''media_player.googlehome'',''media_player.google_home_mini'',''media_player.grupo_sala'',''media_player.nesthub875f_5''].some(p => states[p] && states[p].state===''playing'' && String(states[p].attributes.media_content_id||'''').includes(''comercial'')) ? ''3px solid #66bb6a'' : ''none''; ]]]'
+      entity_picture:
+      - height: 48px
+      - width: auto
+      - max-width: 90%
+      - object-fit: contain
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 4
+  - type: custom:button-card
+    name: Batida FM
+    show_name: true
+    show_entity_picture: true
+    entity_picture: /local/radio_logo/logo_vodafone_fm.png
+    triggers_update:
+    - media_player.googlehome
+    - media_player.google_home_mini
+    - media_player.grupo_sala
+    - media_player.nesthub875f_5
+    - input_number.speaker_radio
+    tap_action:
+      action: call-service
+      service: '[[[ const s=parseFloat(states[''input_number.speaker_radio''].state); return ''script.vodafone_'' + (s==1?''sala'':(s==2?''sala_mini'':(s==3?''sala_grupo'':''quarto''))); ]]]'
+    haptic: light
+    styles:
+      card:
+      - height: 96px
+      - border-radius: 18px
+      - padding: 8px
+      - background: '#ffffff'
+      - color: '#222'
+      - outline: '[[[ return [''media_player.googlehome'',''media_player.google_home_mini'',''media_player.grupo_sala'',''media_player.nesthub875f_5''].some(p => states[p] && states[p].state===''playing'' && String(states[p].attributes.media_content_id||'''').includes(''batida'')) ? ''3px solid #66bb6a'' : ''none''; ]]]'
+      entity_picture:
+      - height: 48px
+      - width: auto
+      - max-width: 90%
+      - object-fit: contain
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 4
+  - type: custom:button-card
+    name: M80
+    show_name: true
+    show_entity_picture: true
+    entity_picture: /local/radio_logo/logo_m_80.png
+    triggers_update:
+    - media_player.googlehome
+    - media_player.google_home_mini
+    - media_player.grupo_sala
+    - media_player.nesthub875f_5
+    - input_number.speaker_radio
+    tap_action:
+      action: call-service
+      service: '[[[ const s=parseFloat(states[''input_number.speaker_radio''].state); return ''script.m80_'' + (s==1?''sala'':(s==2?''sala_mini'':(s==3?''sala_grupo'':''quarto''))); ]]]'
+    haptic: light
+    styles:
+      card:
+      - height: 96px
+      - border-radius: 18px
+      - padding: 8px
+      - background: '#ffffff'
+      - color: '#222'
+      - outline: '[[[ return [''media_player.googlehome'',''media_player.google_home_mini'',''media_player.grupo_sala'',''media_player.nesthub875f_5''].some(p => states[p] && states[p].state===''playing'' && String(states[p].attributes.media_content_id||'''').includes(''m80'')) ? ''3px solid #66bb6a'' : ''none''; ]]]'
+      entity_picture:
+      - height: 48px
+      - width: auto
+      - max-width: 90%
+      - object-fit: contain
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 4
+  - type: custom:button-card
+    name: RFM
+    show_name: true
+    show_entity_picture: true
+    entity_picture: /local/radio_logo/logo_rfm.png
+    triggers_update:
+    - media_player.googlehome
+    - media_player.google_home_mini
+    - media_player.grupo_sala
+    - media_player.nesthub875f_5
+    - input_number.speaker_radio
+    tap_action:
+      action: call-service
+      service: '[[[ const s=parseFloat(states[''input_number.speaker_radio''].state); return ''script.rfm_'' + (s==1?''sala'':(s==2?''sala_mini'':(s==3?''sala_grupo'':''quarto''))); ]]]'
+    haptic: light
+    styles:
+      card:
+      - height: 96px
+      - border-radius: 18px
+      - padding: 8px
+      - background: '#ffffff'
+      - color: '#222'
+      - outline: '[[[ return [''media_player.googlehome'',''media_player.google_home_mini'',''media_player.grupo_sala'',''media_player.nesthub875f_5''].some(p => states[p] && states[p].state===''playing'' && String(states[p].attributes.media_content_id||'''').toLowerCase().includes(''rfm'')) ? ''3px solid #66bb6a'' : ''none''; ]]]'
+      entity_picture:
+      - height: 48px
+      - width: auto
+      - max-width: 90%
+      - object-fit: contain
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 4
+  - type: custom:button-card
+    name: Nova Era
+    show_name: true
+    show_entity_picture: true
+    entity_picture: /local/radio_logo/logo_nova_era.png
+    triggers_update:
+    - media_player.googlehome
+    - media_player.google_home_mini
+    - media_player.grupo_sala
+    - media_player.nesthub875f_5
+    - input_number.speaker_radio
+    tap_action:
+      action: call-service
+      service: '[[[ const s=parseFloat(states[''input_number.speaker_radio''].state); return ''script.nova_era_'' + (s==1?''sala'':(s==2?''sala_mini'':(s==3?''sala_grupo'':''quarto''))); ]]]'
+    haptic: light
+    styles:
+      card:
+      - height: 96px
+      - border-radius: 18px
+      - padding: 8px
+      - background: '#ffffff'
+      - color: '#222'
+      - outline: '[[[ return [''media_player.googlehome'',''media_player.google_home_mini'',''media_player.grupo_sala'',''media_player.nesthub875f_5''].some(p => states[p] && states[p].state===''playing'' && String(states[p].attributes.media_content_id||'''').includes(''radio.com.pt'')) ? ''3px solid #66bb6a'' : ''none''; ]]]'
+      entity_picture:
+      - height: 48px
+      - width: auto
+      - max-width: 90%
+      - object-fit: contain
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 4
+  - type: custom:button-card
+    name: Cidade FM
+    show_name: true
+    show_entity_picture: true
+    entity_picture: /local/radio_logo/logo_cidade.png
+    triggers_update:
+    - media_player.googlehome
+    - media_player.google_home_mini
+    - media_player.grupo_sala
+    - media_player.nesthub875f_5
+    - input_number.speaker_radio
+    tap_action:
+      action: call-service
+      service: '[[[ const s=parseFloat(states[''input_number.speaker_radio''].state); return ''script.cidadefm_'' + (s==1?''sala'':(s==2?''sala_mini'':(s==3?''sala_grupo'':''quarto''))); ]]]'
+    haptic: light
+    styles:
+      card:
+      - height: 96px
+      - border-radius: 18px
+      - padding: 8px
+      - background: '#ffffff'
+      - color: '#222'
+      - outline: '[[[ return [''media_player.googlehome'',''media_player.google_home_mini'',''media_player.grupo_sala'',''media_player.nesthub875f_5''].some(p => states[p] && states[p].state===''playing'' && String(states[p].attributes.media_content_id||'''').includes(''cidade'')) ? ''3px solid #66bb6a'' : ''none''; ]]]'
+      entity_picture:
+      - height: 48px
+      - width: auto
+      - max-width: 90%
+      - object-fit: contain
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 4
+  - type: custom:button-card
+    name: Mega Hits
+    show_name: true
+    show_entity_picture: true
+    entity_picture: /local/radio_logo/logo_megahits.png
+    triggers_update:
+    - media_player.googlehome
+    - media_player.google_home_mini
+    - media_player.grupo_sala
+    - media_player.nesthub875f_5
+    - input_number.speaker_radio
+    tap_action:
+      action: call-service
+      service: '[[[ const s=parseFloat(states[''input_number.speaker_radio''].state); return ''script.megahits_'' + (s==1?''sala'':(s==2?''sala_mini'':(s==3?''sala_grupo'':''quarto''))); ]]]'
+    haptic: light
+    styles:
+      card:
+      - height: 96px
+      - border-radius: 18px
+      - padding: 8px
+      - background: '#ffffff'
+      - color: '#222'
+      - outline: '[[[ return [''media_player.googlehome'',''media_player.google_home_mini'',''media_player.grupo_sala'',''media_player.nesthub875f_5''].some(p => states[p] && states[p].state===''playing'' && String(states[p].attributes.media_content_id||'''').includes(''MEGA_HITS'')) ? ''3px solid #66bb6a'' : ''none''; ]]]'
+      entity_picture:
+      - height: 48px
+      - width: auto
+      - max-width: 90%
+      - object-fit: contain
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 4
+  - type: custom:button-card
+    name: Antena 3
+    show_name: true
+    show_entity_picture: true
+    entity_picture: /local/radio_logo/logo_antena3.png
+    triggers_update:
+    - media_player.googlehome
+    - media_player.google_home_mini
+    - media_player.grupo_sala
+    - media_player.nesthub875f_5
+    - input_number.speaker_radio
+    tap_action:
+      action: call-service
+      service: '[[[ const s=parseFloat(states[''input_number.speaker_radio''].state); return ''script.antena3_'' + (s==1?''sala'':(s==2?''sala_mini'':(s==3?''sala_grupo'':''quarto''))); ]]]'
+    haptic: light
+    styles:
+      card:
+      - height: 96px
+      - border-radius: 18px
+      - padding: 8px
+      - background: '#ffffff'
+      - color: '#222'
+      - outline: '[[[ return [''media_player.googlehome'',''media_player.google_home_mini'',''media_player.grupo_sala'',''media_player.nesthub875f_5''].some(p => states[p] && states[p].state===''playing'' && String(states[p].attributes.media_content_id||'''').includes(''antena3'')) ? ''3px solid #66bb6a'' : ''none''; ]]]'
+      entity_picture:
+      - height: 48px
+      - width: auto
+      - max-width: 90%
+      - object-fit: contain
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 4
+  - type: custom:button-card
+    name: Antena 1
+    show_name: true
+    show_entity_picture: true
+    entity_picture: /local/radio_logo/logo_antena1.png
+    triggers_update:
+    - media_player.googlehome
+    - media_player.google_home_mini
+    - media_player.grupo_sala
+    - media_player.nesthub875f_5
+    - input_number.speaker_radio
+    tap_action:
+      action: call-service
+      service: '[[[ const s=parseFloat(states[''input_number.speaker_radio''].state); return ''script.antena1_'' + (s==1?''sala'':(s==2?''sala_mini'':(s==3?''sala_grupo'':''quarto''))); ]]]'
+    haptic: light
+    styles:
+      card:
+      - height: 96px
+      - border-radius: 18px
+      - padding: 8px
+      - background: '#ffffff'
+      - color: '#222'
+      - outline: '[[[ return [''media_player.googlehome'',''media_player.google_home_mini'',''media_player.grupo_sala'',''media_player.nesthub875f_5''].some(p => states[p] && states[p].state===''playing'' && String(states[p].attributes.media_content_id||'''').includes(''antena1'')) ? ''3px solid #66bb6a'' : ''none''; ]]]'
+      entity_picture:
+      - height: 48px
+      - width: auto
+      - max-width: 90%
+      - object-fit: contain
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 4
+  - type: custom:button-card
+    name: TSF
+    show_name: true
+    show_entity_picture: true
+    entity_picture: /local/radio_logo/logo_radio_tsf.png
+    triggers_update:
+    - media_player.googlehome
+    - media_player.google_home_mini
+    - media_player.grupo_sala
+    - media_player.nesthub875f_5
+    - input_number.speaker_radio
+    tap_action:
+      action: call-service
+      service: '[[[ const s=parseFloat(states[''input_number.speaker_radio''].state); return ''script.tsf_'' + (s==1?''sala'':(s==2?''sala_mini'':(s==3?''sala_grupo'':''quarto''))); ]]]'
+    haptic: light
+    styles:
+      card:
+      - height: 96px
+      - border-radius: 18px
+      - padding: 8px
+      - background: '#ffffff'
+      - color: '#222'
+      - outline: '[[[ return [''media_player.googlehome'',''media_player.google_home_mini'',''media_player.grupo_sala'',''media_player.nesthub875f_5''].some(p => states[p] && states[p].state===''playing'' && String(states[p].attributes.media_content_id||'''').includes(''tsf'')) ? ''3px solid #66bb6a'' : ''none''; ]]]'
+      entity_picture:
+      - height: 48px
+      - width: auto
+      - max-width: 90%
+      - object-fit: contain
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 4
+  - type: custom:button-card
+    name: Antena 2
+    show_name: true
+    show_entity_picture: true
+    entity_picture: https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/3-363718101410.png?q=10&v=3&w=275
+    triggers_update:
+    - media_player.googlehome
+    - media_player.google_home_mini
+    - media_player.grupo_sala
+    - media_player.nesthub875f_5
+    - input_number.speaker_radio
+    tap_action:
+      action: call-service
+      service: '[[[ const s=parseFloat(states[''input_number.speaker_radio''].state); return ''script.antena2_'' + (s==1?''sala'':(s==2?''sala_mini'':(s==3?''sala_grupo'':''quarto''))); ]]]'
+    haptic: light
+    styles:
+      card:
+      - height: 96px
+      - border-radius: 18px
+      - padding: 8px
+      - background: '#ffffff'
+      - color: '#222'
+      - outline: '[[[ return [''media_player.googlehome'',''media_player.google_home_mini'',''media_player.grupo_sala'',''media_player.nesthub875f_5''].some(p => states[p] && states[p].state===''playing'' && String(states[p].attributes.media_content_id||'''').includes(''antena280a'')) ? ''3px solid #66bb6a'' : ''none''; ]]]'
+      entity_picture:
+      - height: 48px
+      - width: auto
+      - max-width: 90%
+      - object-fit: contain
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 4
+  - type: custom:button-card
+    name: Renascença
+    show_name: true
+    show_entity_picture: true
+    entity_picture: https://rrsite-images.azureedge.net/favicon/apple-touch-icon.png
+    triggers_update:
+    - media_player.googlehome
+    - media_player.google_home_mini
+    - media_player.grupo_sala
+    - media_player.nesthub875f_5
+    - input_number.speaker_radio
+    tap_action:
+      action: call-service
+      service: '[[[ const s=parseFloat(states[''input_number.speaker_radio''].state); return ''script.renascenca_'' + (s==1?''sala'':(s==2?''sala_mini'':(s==3?''sala_grupo'':''quarto''))); ]]]'
+    haptic: light
+    styles:
+      card:
+      - height: 96px
+      - border-radius: 18px
+      - padding: 8px
+      - background: '#ffffff'
+      - color: '#222'
+      - outline: '[[[ return [''media_player.googlehome'',''media_player.google_home_mini'',''media_player.grupo_sala'',''media_player.nesthub875f_5''].some(p => states[p] && states[p].state===''playing'' && String(states[p].attributes.media_content_id||'''').includes(''RENASCENCA'')) ? ''3px solid #66bb6a'' : ''none''; ]]]'
+      entity_picture:
+      - height: 48px
+      - width: auto
+      - max-width: 90%
+      - object-fit: contain
+      name:
+      - font-size: 12px
+      - font-weight: '600'
+    grid_options:
+      columns: 4
+  - type: heading
+    heading: Na emissão
+    heading_style: subtitle
+    icon: mdi:information-outline
+  - type: custom:button-card
+    entity: sensor.comercial_music
+    triggers_update:
+    - sensor.comercial_artist
+    - sensor.comercial_album_cover
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: false
+    custom_fields:
+      cover: '[[[ const c=(states[''sensor.comercial_album_cover'']||{}).state||''''; const ok=c.indexOf(''http'')===0 && !/\.(svg|ico)(\?|$)/i.test(c); return ''<img src="''+(ok?c:''/local/radio_logo/Logo_radio_comercial.png'')+''" style="width:56px;height:56px;border-radius:12px;object-fit:''+(ok?''cover'':''contain'')+'';background:#fff">''; ]]]'
+      info: '[[[ const g=function(e){return e?(states[e]||{}).state:''''}; const bad=function(v){return !v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0}; const t=[g(''sensor.comercial_artist''),g(''sensor.comercial_music'')].filter(function(v){return !bad(v)}).join('' — '')||''Sem informação''; const lg=t.length>30; return ''<div style="font-size:11px;opacity:.7;font-weight:600">Comercial</div><div style="overflow:hidden;white-space:nowrap"><span class="''+(lg?''mxm'':'''')+''" style="display:inline-block;font-size:13px;font-weight:600''+(lg?'';padding-left:100%'':'''')+''">''+t+''</span></div>''; ]]]'
+    styles:
+      card:
+      - height: 72px
+      - border-radius: 16px
+      - padding: 8px
+      grid:
+      - grid-template-areas: '"cover info"'
+      - grid-template-columns: 56px 1fr
+      - column-gap: 10px
+      - align-items: center
+      custom_fields:
+        cover:
+        - width: 56px
+        info:
+        - text-align: left
+        - min-width: '0'
+    extra_styles: '@keyframes mxm{0%{transform:translateX(0)}100%{transform:translateX(-100%)}} .mxm{animation:mxm 16s linear infinite} @media (prefers-reduced-motion:reduce){.mxm{animation:none;padding-left:0!important}}'
+    grid_options:
+      columns: 6
+  - type: custom:button-card
+    entity: sensor.vodafone_music
+    triggers_update:
+    - sensor.vodafone_artist
+    - sensor.vodafone_album_cover
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: false
+    custom_fields:
+      cover: '[[[ const c=(states[''sensor.vodafone_album_cover'']||{}).state||''''; const ok=c.indexOf(''http'')===0 && !/\.(svg|ico)(\?|$)/i.test(c); return ''<img src="''+(ok?c:''/local/radio_logo/logo_vodafone_fm.png'')+''" style="width:56px;height:56px;border-radius:12px;object-fit:''+(ok?''cover'':''contain'')+'';background:#fff">''; ]]]'
+      info: '[[[ const g=function(e){return e?(states[e]||{}).state:''''}; const bad=function(v){return !v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0}; const t=[g(''sensor.vodafone_artist''),g(''sensor.vodafone_music'')].filter(function(v){return !bad(v)}).join('' — '')||''Sem informação''; const lg=t.length>30; return ''<div style="font-size:11px;opacity:.7;font-weight:600">Batida FM</div><div style="overflow:hidden;white-space:nowrap"><span class="''+(lg?''mxm'':'''')+''" style="display:inline-block;font-size:13px;font-weight:600''+(lg?'';padding-left:100%'':'''')+''">''+t+''</span></div>''; ]]]'
+    styles:
+      card:
+      - height: 72px
+      - border-radius: 16px
+      - padding: 8px
+      grid:
+      - grid-template-areas: '"cover info"'
+      - grid-template-columns: 56px 1fr
+      - column-gap: 10px
+      - align-items: center
+      custom_fields:
+        cover:
+        - width: 56px
+        info:
+        - text-align: left
+        - min-width: '0'
+    extra_styles: '@keyframes mxm{0%{transform:translateX(0)}100%{transform:translateX(-100%)}} .mxm{animation:mxm 16s linear infinite} @media (prefers-reduced-motion:reduce){.mxm{animation:none;padding-left:0!important}}'
+    grid_options:
+      columns: 6
+  - type: custom:button-card
+    entity: sensor.m80_music
+    triggers_update:
+    - sensor.m80_artist
+    - sensor.m80_album_cover
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: false
+    custom_fields:
+      cover: '[[[ const c=(states[''sensor.m80_album_cover'']||{}).state||''''; const ok=c.indexOf(''http'')===0 && !/\.(svg|ico)(\?|$)/i.test(c); return ''<img src="''+(ok?c:''/local/radio_logo/logo_m_80.png'')+''" style="width:56px;height:56px;border-radius:12px;object-fit:''+(ok?''cover'':''contain'')+'';background:#fff">''; ]]]'
+      info: '[[[ const g=function(e){return e?(states[e]||{}).state:''''}; const bad=function(v){return !v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0}; const t=[g(''sensor.m80_artist''),g(''sensor.m80_music'')].filter(function(v){return !bad(v)}).join('' — '')||''Sem informação''; const lg=t.length>30; return ''<div style="font-size:11px;opacity:.7;font-weight:600">M80</div><div style="overflow:hidden;white-space:nowrap"><span class="''+(lg?''mxm'':'''')+''" style="display:inline-block;font-size:13px;font-weight:600''+(lg?'';padding-left:100%'':'''')+''">''+t+''</span></div>''; ]]]'
+    styles:
+      card:
+      - height: 72px
+      - border-radius: 16px
+      - padding: 8px
+      grid:
+      - grid-template-areas: '"cover info"'
+      - grid-template-columns: 56px 1fr
+      - column-gap: 10px
+      - align-items: center
+      custom_fields:
+        cover:
+        - width: 56px
+        info:
+        - text-align: left
+        - min-width: '0'
+    extra_styles: '@keyframes mxm{0%{transform:translateX(0)}100%{transform:translateX(-100%)}} .mxm{animation:mxm 16s linear infinite} @media (prefers-reduced-motion:reduce){.mxm{animation:none;padding-left:0!important}}'
+    grid_options:
+      columns: 6
+  - type: custom:button-card
+    entity: sensor.rfm_music
+    triggers_update:
+    - sensor.rfm_artist
+    - sensor.rfm_album_cover
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: false
+    custom_fields:
+      cover: '[[[ const c=(states[''sensor.rfm_album_cover'']||{}).state||''''; const ok=c.indexOf(''http'')===0 && !/\.(svg|ico)(\?|$)/i.test(c); return ''<img src="''+(ok?c:''/local/radio_logo/logo_rfm.png'')+''" style="width:56px;height:56px;border-radius:12px;object-fit:''+(ok?''cover'':''contain'')+'';background:#fff">''; ]]]'
+      info: '[[[ const g=function(e){return e?(states[e]||{}).state:''''}; const bad=function(v){return !v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0}; const t=[g(''sensor.rfm_artist''),g(''sensor.rfm_music'')].filter(function(v){return !bad(v)}).join('' — '')||''Sem informação''; const lg=t.length>30; return ''<div style="font-size:11px;opacity:.7;font-weight:600">RFM</div><div style="overflow:hidden;white-space:nowrap"><span class="''+(lg?''mxm'':'''')+''" style="display:inline-block;font-size:13px;font-weight:600''+(lg?'';padding-left:100%'':'''')+''">''+t+''</span></div>''; ]]]'
+    styles:
+      card:
+      - height: 72px
+      - border-radius: 16px
+      - padding: 8px
+      grid:
+      - grid-template-areas: '"cover info"'
+      - grid-template-columns: 56px 1fr
+      - column-gap: 10px
+      - align-items: center
+      custom_fields:
+        cover:
+        - width: 56px
+        info:
+        - text-align: left
+        - min-width: '0'
+    extra_styles: '@keyframes mxm{0%{transform:translateX(0)}100%{transform:translateX(-100%)}} .mxm{animation:mxm 16s linear infinite} @media (prefers-reduced-motion:reduce){.mxm{animation:none;padding-left:0!important}}'
+    grid_options:
+      columns: 6
+  - type: custom:button-card
+    entity: sensor.nova_era_music
+    triggers_update:
+    - sensor.nova_era_artist
+    - sensor.nova_era_album_cover
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: false
+    custom_fields:
+      cover: '[[[ const c=(states[''sensor.nova_era_album_cover'']||{}).state||''''; const ok=c.indexOf(''http'')===0 && !/\.(svg|ico)(\?|$)/i.test(c); return ''<img src="''+(ok?c:''/local/radio_logo/logo_nova_era.png'')+''" style="width:56px;height:56px;border-radius:12px;object-fit:''+(ok?''cover'':''contain'')+'';background:#fff">''; ]]]'
+      info: '[[[ const g=function(e){return e?(states[e]||{}).state:''''}; const bad=function(v){return !v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0}; const t=[g(''sensor.nova_era_artist''),g(''sensor.nova_era_music'')].filter(function(v){return !bad(v)}).join('' — '')||''Sem informação''; const lg=t.length>30; return ''<div style="font-size:11px;opacity:.7;font-weight:600">Nova Era</div><div style="overflow:hidden;white-space:nowrap"><span class="''+(lg?''mxm'':'''')+''" style="display:inline-block;font-size:13px;font-weight:600''+(lg?'';padding-left:100%'':'''')+''">''+t+''</span></div>''; ]]]'
+    styles:
+      card:
+      - height: 72px
+      - border-radius: 16px
+      - padding: 8px
+      grid:
+      - grid-template-areas: '"cover info"'
+      - grid-template-columns: 56px 1fr
+      - column-gap: 10px
+      - align-items: center
+      custom_fields:
+        cover:
+        - width: 56px
+        info:
+        - text-align: left
+        - min-width: '0'
+    extra_styles: '@keyframes mxm{0%{transform:translateX(0)}100%{transform:translateX(-100%)}} .mxm{animation:mxm 16s linear infinite} @media (prefers-reduced-motion:reduce){.mxm{animation:none;padding-left:0!important}}'
+    grid_options:
+      columns: 6
+  - type: custom:button-card
+    entity: sensor.cidadefm_music
+    triggers_update:
+    - sensor.cidadefm_artist
+    - sensor.cidadefm_album_cover
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: false
+    custom_fields:
+      cover: '[[[ const c=(states[''sensor.cidadefm_album_cover'']||{}).state||''''; const ok=c.indexOf(''http'')===0 && !/\.(svg|ico)(\?|$)/i.test(c); return ''<img src="''+(ok?c:''/local/radio_logo/logo_cidade.png'')+''" style="width:56px;height:56px;border-radius:12px;object-fit:''+(ok?''cover'':''contain'')+'';background:#fff">''; ]]]'
+      info: '[[[ const g=function(e){return e?(states[e]||{}).state:''''}; const bad=function(v){return !v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0}; const t=[g(''sensor.cidadefm_artist''),g(''sensor.cidadefm_music'')].filter(function(v){return !bad(v)}).join('' — '')||''Sem informação''; const lg=t.length>30; return ''<div style="font-size:11px;opacity:.7;font-weight:600">Cidade FM</div><div style="overflow:hidden;white-space:nowrap"><span class="''+(lg?''mxm'':'''')+''" style="display:inline-block;font-size:13px;font-weight:600''+(lg?'';padding-left:100%'':'''')+''">''+t+''</span></div>''; ]]]'
+    styles:
+      card:
+      - height: 72px
+      - border-radius: 16px
+      - padding: 8px
+      grid:
+      - grid-template-areas: '"cover info"'
+      - grid-template-columns: 56px 1fr
+      - column-gap: 10px
+      - align-items: center
+      custom_fields:
+        cover:
+        - width: 56px
+        info:
+        - text-align: left
+        - min-width: '0'
+    extra_styles: '@keyframes mxm{0%{transform:translateX(0)}100%{transform:translateX(-100%)}} .mxm{animation:mxm 16s linear infinite} @media (prefers-reduced-motion:reduce){.mxm{animation:none;padding-left:0!important}}'
+    grid_options:
+      columns: 6
+  - type: custom:button-card
+    entity: sensor.megahits_music
+    triggers_update:
+    - sensor.megahits_artist
+    - sensor.megahits_album_cover
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: false
+    custom_fields:
+      cover: '[[[ const c=(states[''sensor.megahits_album_cover'']||{}).state||''''; const ok=c.indexOf(''http'')===0 && !/\.(svg|ico)(\?|$)/i.test(c); return ''<img src="''+(ok?c:''/local/radio_logo/logo_megahits.png'')+''" style="width:56px;height:56px;border-radius:12px;object-fit:''+(ok?''cover'':''contain'')+'';background:#fff">''; ]]]'
+      info: '[[[ const g=function(e){return e?(states[e]||{}).state:''''}; const bad=function(v){return !v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0}; const t=[g(''sensor.megahits_artist''),g(''sensor.megahits_music'')].filter(function(v){return !bad(v)}).join('' — '')||''Sem informação''; const lg=t.length>30; return ''<div style="font-size:11px;opacity:.7;font-weight:600">Mega Hits</div><div style="overflow:hidden;white-space:nowrap"><span class="''+(lg?''mxm'':'''')+''" style="display:inline-block;font-size:13px;font-weight:600''+(lg?'';padding-left:100%'':'''')+''">''+t+''</span></div>''; ]]]'
+    styles:
+      card:
+      - height: 72px
+      - border-radius: 16px
+      - padding: 8px
+      grid:
+      - grid-template-areas: '"cover info"'
+      - grid-template-columns: 56px 1fr
+      - column-gap: 10px
+      - align-items: center
+      custom_fields:
+        cover:
+        - width: 56px
+        info:
+        - text-align: left
+        - min-width: '0'
+    extra_styles: '@keyframes mxm{0%{transform:translateX(0)}100%{transform:translateX(-100%)}} .mxm{animation:mxm 16s linear infinite} @media (prefers-reduced-motion:reduce){.mxm{animation:none;padding-left:0!important}}'
+    grid_options:
+      columns: 6
+  - type: custom:button-card
+    entity: sensor.antena_3_music
+    triggers_update:
+    - sensor.antena_3_artist
+    - sensor.antena_3_album_cover
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: false
+    custom_fields:
+      cover: '[[[ const c=(states[''sensor.antena_3_album_cover'']||{}).state||''''; const ok=c.indexOf(''http'')===0 && !/\.(svg|ico)(\?|$)/i.test(c); return ''<img src="''+(ok?c:''/local/radio_logo/logo_antena3.png'')+''" style="width:56px;height:56px;border-radius:12px;object-fit:''+(ok?''cover'':''contain'')+'';background:#fff">''; ]]]'
+      info: '[[[ const g=function(e){return e?(states[e]||{}).state:''''}; const bad=function(v){return !v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0}; const t=[g(''sensor.antena_3_artist''),g(''sensor.antena_3_music'')].filter(function(v){return !bad(v)}).join('' — '')||''Sem informação''; const lg=t.length>30; return ''<div style="font-size:11px;opacity:.7;font-weight:600">Antena 3</div><div style="overflow:hidden;white-space:nowrap"><span class="''+(lg?''mxm'':'''')+''" style="display:inline-block;font-size:13px;font-weight:600''+(lg?'';padding-left:100%'':'''')+''">''+t+''</span></div>''; ]]]'
+    styles:
+      card:
+      - height: 72px
+      - border-radius: 16px
+      - padding: 8px
+      grid:
+      - grid-template-areas: '"cover info"'
+      - grid-template-columns: 56px 1fr
+      - column-gap: 10px
+      - align-items: center
+      custom_fields:
+        cover:
+        - width: 56px
+        info:
+        - text-align: left
+        - min-width: '0'
+    extra_styles: '@keyframes mxm{0%{transform:translateX(0)}100%{transform:translateX(-100%)}} .mxm{animation:mxm 16s linear infinite} @media (prefers-reduced-motion:reduce){.mxm{animation:none;padding-left:0!important}}'
+    grid_options:
+      columns: 6
+  - type: custom:button-card
+    entity: sensor.antena_1_music
+    triggers_update:
+    - sensor.antena_1_artist
+    - sensor.antena_1_album_cover
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: false
+    custom_fields:
+      cover: '[[[ const c=(states[''sensor.antena_1_album_cover'']||{}).state||''''; const ok=c.indexOf(''http'')===0 && !/\.(svg|ico)(\?|$)/i.test(c); return ''<img src="''+(ok?c:''/local/radio_logo/logo_antena1.png'')+''" style="width:56px;height:56px;border-radius:12px;object-fit:''+(ok?''cover'':''contain'')+'';background:#fff">''; ]]]'
+      info: '[[[ const g=function(e){return e?(states[e]||{}).state:''''}; const bad=function(v){return !v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0}; const t=[g(''sensor.antena_1_artist''),g(''sensor.antena_1_music'')].filter(function(v){return !bad(v)}).join('' — '')||''Sem informação''; const lg=t.length>30; return ''<div style="font-size:11px;opacity:.7;font-weight:600">Antena 1</div><div style="overflow:hidden;white-space:nowrap"><span class="''+(lg?''mxm'':'''')+''" style="display:inline-block;font-size:13px;font-weight:600''+(lg?'';padding-left:100%'':'''')+''">''+t+''</span></div>''; ]]]'
+    styles:
+      card:
+      - height: 72px
+      - border-radius: 16px
+      - padding: 8px
+      grid:
+      - grid-template-areas: '"cover info"'
+      - grid-template-columns: 56px 1fr
+      - column-gap: 10px
+      - align-items: center
+      custom_fields:
+        cover:
+        - width: 56px
+        info:
+        - text-align: left
+        - min-width: '0'
+    extra_styles: '@keyframes mxm{0%{transform:translateX(0)}100%{transform:translateX(-100%)}} .mxm{animation:mxm 16s linear infinite} @media (prefers-reduced-motion:reduce){.mxm{animation:none;padding-left:0!important}}'
+    grid_options:
+      columns: 6
+  - type: custom:button-card
+    entity: sensor.tsf_geral
+    triggers_update:
+    - sensor.tsf_album_cover
+    show_icon: false
+    show_name: false
+    show_state: false
+    show_label: false
+    custom_fields:
+      cover: '[[[ const c=(states[''sensor.tsf_album_cover'']||{}).state||''''; const ok=c.indexOf(''http'')===0 && !/\.(svg|ico)(\?|$)/i.test(c); return ''<img src="''+(ok?c:''/local/radio_logo/logo_radio_tsf.png'')+''" style="width:56px;height:56px;border-radius:12px;object-fit:''+(ok?''cover'':''contain'')+'';background:#fff">''; ]]]'
+      info: '[[[ const g=function(e){return e?(states[e]||{}).state:''''}; const bad=function(v){return !v||[''unknown'',''unavailable'',''Sem Informação'',''Desligado'',''None''].indexOf(v)>=0}; const t=[g(''''),g(''sensor.tsf_geral'')].filter(function(v){return !bad(v)}).join('' — '')||''Sem informação''; const lg=t.length>30; return ''<div style="font-size:11px;opacity:.7;font-weight:600">TSF</div><div style="overflow:hidden;white-space:nowrap"><span class="''+(lg?''mxm'':'''')+''" style="display:inline-block;font-size:13px;font-weight:600''+(lg?'';padding-left:100%'':'''')+''">''+t+''</span></div>''; ]]]'
+    styles:
+      card:
+      - height: 72px
+      - border-radius: 16px
+      - padding: 8px
+      grid:
+      - grid-template-areas: '"cover info"'
+      - grid-template-columns: 56px 1fr
+      - column-gap: 10px
+      - align-items: center
+      custom_fields:
+        cover:
+        - width: 56px
+        info:
+        - text-align: left
+        - min-width: '0'
+    extra_styles: '@keyframes mxm{0%{transform:translateX(0)}100%{transform:translateX(-100%)}} .mxm{animation:mxm 16s linear infinite} @media (prefers-reduced-motion:reduce){.mxm{animation:none;padding-left:0!important}}'
+    grid_options:
+      columns: 6

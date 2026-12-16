@@ -1,174 +1,187 @@
+# Scripts "tocar rádio" para o Nest Hub da Suíte (media_player.nesthub875f_5).
+# Troca media_player.nesthub875f_5 pela entidade do teu Nest Hub (procura e substitui no ficheiro).
+# Os scripts enviam extra.metadata (nome + logótipo) para o ecrã mostrar a rádio
+# em vez de "Default Media Receiver". O Nest Hub vai buscar o logótipo pela
+# Internet: troca https://O_TEU_HA_EXTERNO pelo endereço HTTPS público do teu HA
+# (os ficheiros ficam em /config/www/radio_logo/ = /local/radio_logo/).
 script:
-##################
-### Play Radio ###
-##################
-
-#######################
-### Rádio Comercial ###
-#######################
-
   radio_comercial_quarto:
     alias: Rádio Comercial Quarto
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.nest_hub
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.nest_hub
-          media_content_id: http://mcrscast1.mcr.iol.pt/comercial.mp3
-          media_content_type: 'audio/mp4'
-          
-###########
-### RFM ###
-###########
-
+    - action: media_player.volume_set
+      target: {entity_id: media_player.nesthub875f_5}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.nesthub875f_5}
+      data:
+        media_content_id: "https://stream-icy.bauermedia.pt/comercial.aac"
+        media_content_type: "audio/aac"
+        extra:
+          stream_type: LIVE
+          metadata: {metadataType: 3, title: "Rádio Comercial", artist: "Rádio ao vivo", images: [{url: "https://O_TEU_HA_EXTERNO/local/radio_logo/Logo_radio_comercial.png"}]}
   rfm_quarto:
     alias: RFM Quarto
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.nest_hub
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.nest_hub
-          media_content_id: https://20863.live.streamtheworld.com/RFM_SC
-          media_content_type: 'audio/mp4'
-
-###########
-### M80 ###
-###########
-          
+    - action: media_player.volume_set
+      target: {entity_id: media_player.nesthub875f_5}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.nesthub875f_5}
+      data:
+        media_content_id: "https://playerservices.streamtheworld.com/api/livestream-redirect/RFMAAC_SC"
+        media_content_type: "audio/aac"
+        extra:
+          stream_type: LIVE
+          metadata: {metadataType: 3, title: "RFM", artist: "Rádio ao vivo", images: [{url: "https://O_TEU_HA_EXTERNO/local/radio_logo/logo_rfm.png"}]}
   m80_quarto:
     alias: M80 Quarto
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.nest_hub
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.nest_hub
-          media_content_id: http://mcrscast.mcr.iol.pt/m80
-          media_content_type: 'audio/mp4'
-
-################
-### Vodafone ###
-################
-
+    - action: media_player.volume_set
+      target: {entity_id: media_player.nesthub875f_5}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.nesthub875f_5}
+      data:
+        media_content_id: "https://stream-icy.bauermedia.pt/m80.aac"
+        media_content_type: "audio/aac"
+        extra:
+          stream_type: LIVE
+          metadata: {metadataType: 3, title: "M80", artist: "Rádio ao vivo", images: [{url: "https://O_TEU_HA_EXTERNO/local/radio_logo/logo_m_80.png"}]}
   vodafone_quarto:
-    alias: Vodafone Quarto
+    alias: Batida FM Quarto
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.nest_hub
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.nest_hub
-          media_content_id: http://195.23.102.207/vodafone
-          media_content_type: 'audio/mp4'
-          
-################
-### Nova Era ###
-################
-          
+    - action: media_player.volume_set
+      target: {entity_id: media_player.nesthub875f_5}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.nesthub875f_5}
+      data:
+        media_content_id: "https://stream-icy.bauermedia.pt/batidafm.aac"
+        media_content_type: "audio/aac"
+        extra:
+          stream_type: LIVE
+          metadata: {metadataType: 3, title: "Batida FM", artist: "Rádio ao vivo", images: [{url: "https://O_TEU_HA_EXTERNO/local/radio_logo/logo_vodafone_fm.png"}]}
   nova_era_quarto:
     alias: Nova Era Quarto
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.nest_hub
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.nest_hub
-          media_content_id: http://centova.radios.pt:9478/stream/1/
-          media_content_type: 'audio/mp4'
-          
-################
-### Antena 3 ###
-################
-          
+    - action: media_player.volume_set
+      target: {entity_id: media_player.nesthub875f_5}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.nesthub875f_5}
+      data:
+        media_content_id: "https://centova.radio.com.pt/proxy/478?mp=/stream"
+        media_content_type: "audio/mpeg"
+        extra:
+          stream_type: LIVE
+          metadata: {metadataType: 3, title: "Nova Era", artist: "Rádio ao vivo", images: [{url: "https://O_TEU_HA_EXTERNO/local/radio_logo/logo_nova_era.png"}]}
   antena3_quarto:
     alias: Antena 3 Quarto
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.nest_hub
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.nest_hub
-          media_content_id: http://radiocast.rtp.pt/antena380a.mp3
-          media_content_type: 'audio/mp4'            
-
-################
-### Antena 1 ###
-################
-
+    - action: media_player.volume_set
+      target: {entity_id: media_player.nesthub875f_5}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.nesthub875f_5}
+      data:
+        media_content_id: "https://streaming-live.rtp.pt/liveradio/antena380a/playlist.m3u8"
+        media_content_type: "application/x-mpegURL"
+        extra:
+          stream_type: LIVE
+          metadata: {metadataType: 3, title: "Antena 3", artist: "Rádio ao vivo", images: [{url: "https://O_TEU_HA_EXTERNO/local/radio_logo/logo_antena3.png"}]}
   antena1_quarto:
     alias: Antena 1 Quarto
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.nest_hub
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.nest_hub
-          media_content_id: http://radiocast.rtp.pt/antena180a.mp3
-          media_content_type: 'audio/mp4'   
-          
-#################
-### Cidade FM ###
-#################
-
+    - action: media_player.volume_set
+      target: {entity_id: media_player.nesthub875f_5}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.nesthub875f_5}
+      data:
+        media_content_id: "https://streaming-live.rtp.pt/liveradio/antena180a/playlist.m3u8"
+        media_content_type: "application/x-mpegURL"
+        extra:
+          stream_type: LIVE
+          metadata: {metadataType: 3, title: "Antena 1", artist: "Rádio ao vivo", images: [{url: "https://O_TEU_HA_EXTERNO/local/radio_logo/logo_antena1.png"}]}
   cidadefm_quarto:
     alias: Cidade FM Quarto
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.nest_hub
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.nest_hub
-          media_content_id: http://mcrscast.mcr.iol.pt/cidadefm
-          media_content_type: 'audio/mp4'  
-
-################
-### MegaHits ###
-################
-          
+    - action: media_player.volume_set
+      target: {entity_id: media_player.nesthub875f_5}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.nesthub875f_5}
+      data:
+        media_content_id: "https://stream-icy.bauermedia.pt/cidade.mp3"
+        media_content_type: "audio/mpeg"
+        extra:
+          stream_type: LIVE
+          metadata: {metadataType: 3, title: "Cidade FM", artist: "Rádio ao vivo", images: [{url: "https://O_TEU_HA_EXTERNO/local/radio_logo/logo_cidade.png"}]}
   megahits_quarto:
-    alias: MegaHits Quarto
+    alias: Mega Hits Quarto
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.nest_hub
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.nest_hub
-          media_content_id: http://21313.live.streamtheworld.com/MEGA_HITS.mp3
-          media_content_type: 'audio/mp4'  
-
-###########
-### TSF ###
-###########
-
+    - action: media_player.volume_set
+      target: {entity_id: media_player.nesthub875f_5}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.nesthub875f_5}
+      data:
+        media_content_id: "https://playerservices.streamtheworld.com/api/livestream-redirect/MEGA_HITS_SC"
+        media_content_type: "audio/mpeg"
+        extra:
+          stream_type: LIVE
+          metadata: {metadataType: 3, title: "Mega Hits", artist: "Rádio ao vivo", images: [{url: "https://O_TEU_HA_EXTERNO/local/radio_logo/logo_megahits.png"}]}
   tsf_quarto:
     alias: TSF Quarto
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.nest_hub
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.nest_hub
-          media_content_id: http://tsfdirecto.tsf.pt/tsfdirecto.mp3
-          media_content_type: 'audio/mp4'
+    - action: media_player.volume_set
+      target: {entity_id: media_player.nesthub875f_5}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.nesthub875f_5}
+      data:
+        media_content_id: "https://directo.tsf.pt/tsfdirecto.mp3"
+        media_content_type: "audio/mpeg"
+        extra:
+          stream_type: LIVE
+          metadata: {metadataType: 3, title: "TSF", artist: "Rádio ao vivo", images: [{url: "https://O_TEU_HA_EXTERNO/local/radio_logo/logo_radio_tsf.png"}]}
+  antena2_quarto:
+    alias: Antena 2 Quarto
+    mode: restart
+    sequence:
+    - action: media_player.volume_set
+      target: {entity_id: media_player.nesthub875f_5}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.nesthub875f_5}
+      data:
+        media_content_id: "https://streaming-live.rtp.pt/liveradio/antena280a/playlist.m3u8"
+        media_content_type: "application/x-mpegURL"
+        extra:
+          stream_type: LIVE
+          metadata: {metadataType: 3, title: "Antena 2", artist: "Rádio ao vivo", images: [{url: "https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/3-363718101410.png?q=10&v=3&w=275"}]}
+  renascenca_quarto:
+    alias: Renascença Quarto
+    mode: restart
+    sequence:
+    - action: media_player.volume_set
+      target: {entity_id: media_player.nesthub875f_5}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.nesthub875f_5}
+      data:
+        media_content_id: "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_RENASCENCA.mp3"
+        media_content_type: "audio/mpeg"
+        extra:
+          stream_type: LIVE
+          metadata: {metadataType: 3, title: "Rádio Renascença", artist: "Rádio ao vivo", images: [{url: "https://rrsite-images.azureedge.net/favicon/apple-touch-icon.png"}]}

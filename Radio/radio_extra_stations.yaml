@@ -1,0 +1,76 @@
+# Estações acrescentadas a 10/12/2026: Antena 2 e Renascença (Sala, Sala Mini, Grupo Sala).
+# Fonte dos streams: radio-browser.info. Os scripts do Nest Hub estão em Nest Hub/radio_stations_quarto.yaml.
+# Estas duas estações ainda não têm sensores "a tocar" (música/artista/capa).
+script:
+  antena2_sala:
+    alias: Antena 2 Sala
+    mode: restart
+    sequence:
+    - action: media_player.volume_set
+      target: {entity_id: media_player.googlehome}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.googlehome}
+      data:
+        media_content_id: "https://streaming-live.rtp.pt/liveradio/antena280a/playlist.m3u8"
+        media_content_type: "application/x-mpegURL"
+  antena2_sala_mini:
+    alias: Antena 2 Sala Mini
+    mode: restart
+    sequence:
+    - action: media_player.volume_set
+      target: {entity_id: media_player.google_home_mini}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.google_home_mini}
+      data:
+        media_content_id: "https://streaming-live.rtp.pt/liveradio/antena280a/playlist.m3u8"
+        media_content_type: "application/x-mpegURL"
+  antena2_sala_grupo:
+    alias: Antena 2 Grupo Sala
+    mode: restart
+    sequence:
+    - action: media_player.volume_set
+      target: {entity_id: media_player.grupo_sala}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.grupo_sala}
+      data:
+        media_content_id: "https://streaming-live.rtp.pt/liveradio/antena280a/playlist.m3u8"
+        media_content_type: "application/x-mpegURL"
+  renascenca_sala:
+    alias: Renascença Sala
+    mode: restart
+    sequence:
+    - action: media_player.volume_set
+      target: {entity_id: media_player.googlehome}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.googlehome}
+      data:
+        media_content_id: "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_RENASCENCA.mp3"
+        media_content_type: "audio/mpeg"
+  renascenca_sala_mini:
+    alias: Renascença Sala Mini
+    mode: restart
+    sequence:
+    - action: media_player.volume_set
+      target: {entity_id: media_player.google_home_mini}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.google_home_mini}
+      data:
+        media_content_id: "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_RENASCENCA.mp3"
+        media_content_type: "audio/mpeg"
+  renascenca_sala_grupo:
+    alias: Renascença Grupo Sala
+    mode: restart
+    sequence:
+    - action: media_player.volume_set
+      target: {entity_id: media_player.grupo_sala}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.grupo_sala}
+      data:
+        media_content_id: "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_RENASCENCA.mp3"
+        media_content_type: "audio/mpeg"

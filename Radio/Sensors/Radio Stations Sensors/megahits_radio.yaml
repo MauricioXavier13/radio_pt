@@ -1,51 +1,46 @@
-sensor:
-###megahits###
+# Mega Hits: música, artista e capa vêm do python_script radio_details_megahits.py.
 
-  - platform: command_line
-    name: Megahits Artist
-    command: "python3 /config/python_scripts/radio_details_megahits.py artist"
-    
-  - platform: command_line
-    name: Megahits Music
-    command: "python3 /config/python_scripts/radio_details_megahits.py name"
-    
-  - platform: command_line
-    name: Megahits Album Cover
-    command: "python3 /config/python_scripts/radio_details_megahits.py fundoxl"
-    value_template: >
-      {% if is_state('sensor.megahits_album_cover', 'https://cdnimages01.azureedge.net/megahits/None') %}
-        https://cdnimages01.azureedge.net/megahits/mega7141b648_app_square.png
-      {% else %}
-        https://cdnimages01.azureedge.net/megahits/{{ value }}
-      {% endif %}    
-    
-  - platform: scrape
-    resource: https://megahits.sapo.pt/ouviremissao/Zm53OHFrRVVldFRwZllCYUdaa2NOdzY0WnZ0Zm42VXl4L0lyQ0N2TU1uRT0
-    name: Megahits Show Name
-    select: ".play-text-1"
-    value_template: '{{ value }}'
-    
-  - platform: scrape
-    resource: https://megahits.sapo.pt/ouviremissao/Zm53OHFrRVVldFRwZllCYUdaa2NOdzY0WnZ0Zm42VXl4L0lyQ0N2TU1uRT0
-    name: Megahits Show Hours
-    select: ".play-text-2"
-    value_template: '{{ value }}'    
-    
-  - platform: scrape
-    resource: https://megahits.sapo.pt/ouviremissao/Zm53OHFrRVVldFRwZllCYUdaa2NOdzY0WnZ0Zm42VXl4L0lyQ0N2TU1uRT0
-    name: Megahits Anim Name
-    select: ".play-text-1"
-    value_template: '{{ value }}'
+# ---------------------------------------------------------
+# 1. COMMAND LINE (Scripts Python)
+# ---------------------------------------------------------
+command_line:
+  - sensor:
+      name: "Megahits Artist"
+      command: "python3 /config/python_scripts/radio_details_megahits.py artist"
+      scan_interval: 60
 
-  - platform: scrape
-    resource: https://megahits.sapo.pt/
-    name: Megahits Rádio Name
-    select: "title"
-    value_template: '{{ value }}'
-    
-  - platform: template
-    sensors: 
-      megahits_album:
-        value_template: >
-          Sem Informação
-      
+  - sensor:
+      name: "Megahits Music"
+      command: "python3 /config/python_scripts/radio_details_megahits.py name"
+      scan_interval: 60
+
+  - sensor:
+      name: "Megahits Album Cover"
+      command: "python3 /config/python_scripts/radio_details_megahits.py fundoxl"
+      scan_interval: 60
+      value_template: >
+        {% if value == 'None' or value == '' or value is none %}
+          https://cdnimages01.azureedge.net/megahits/mega7141b648_app_square.png
+        {% else %}
+          https://cdnimages01.azureedge.net/megahits/{{ value }}
+        {% endif %}
+
+# ---------------------------------------------------------
+# 2. SCRAPE
+# ---------------------------------------------------------
+# 09/12/2026: megahits.sapo.pt deixou de existir (agora megahits.fm) e a
+# página nova carrega o programa por JavaScript, sem nada no HTML.
+# Os sensores scrape (Show Name/Hours, Anim Name, Rádio Name) foram retirados.
+
+# ---------------------------------------------------------
+# 3. TEMPLATE (Sensores lógicos/estáticos)
+# ---------------------------------------------------------
+template:
+  - sensor:
+      - name: "Megahits Album"
+        unique_id: megahits_album
+        state: "Sem Informação"
+
+      - name: "Megahits Rádio Name"
+        unique_id: megahits_radio_name_v2
+        state: "Mega Hits"

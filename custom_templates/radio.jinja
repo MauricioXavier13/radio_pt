@@ -1,0 +1,41 @@
+{# Rádio: identifica a estação pelo URL que a coluna está a tocar e devolve
+   os dados "a tocar agora" dos sensores de cada estação.
+   Uso: {% from 'radio.jinja' import radio_info %}{{ radio_info('media_player.googlehome', 'music') }}
+   field: playing | name | music | artist | album | cover #}
+{% macro radio_info(player, field) -%}
+  {%- set cid = (state_attr(player, 'media_content_id') or '') | lower -%}
+  {%- set stations = [
+    ['comercial', 'comercial', 'Rádio Comercial'],
+    ['batida', 'vodafone', 'Batida FM'],
+    ['vodafone', 'vodafone', 'Batida FM'],
+    ['m80', 'm80', 'M80'],
+    ['rfm', 'rfm', 'RFM'],
+    ['radio.com.pt', 'nova_era', 'Nova Era'],
+    ['centova', 'nova_era', 'Nova Era'],
+    ['cidade', 'cidadefm', 'Cidade FM'],
+    ['mega_hits', 'megahits', 'Mega Hits'],
+    ['antena3', 'antena_3', 'Antena 3'],
+    ['antena1', 'antena_1', 'Antena 1'],
+    ['tsf', 'tsf', 'TSF']
+  ] -%}
+  {%- set found = stations | selectattr(0, 'in', cid) | list -%}
+  {%- if cid == '' or found | count == 0 -%}
+    {{ 'Not Playing' if field == 'playing' else 'Desligado' }}
+  {%- else -%}
+    {%- set key = found[0][1] -%}
+    {%- set label = found[0][2] -%}
+    {%- if field == 'playing' -%}
+      Playing
+    {%- elif field == 'name' -%}
+      {{ states('sensor.' ~ key ~ '_radio_name') if has_value('sensor.' ~ key ~ '_radio_name') else label }}
+    {%- else -%}
+      {%- set ent = 'sensor.' ~ key ~ ('_album_cover' if field == 'cover' else '_' ~ field) -%}
+      {%- set v = states(ent) if has_value(ent) else '' -%}
+      {%- if field == 'cover' -%}
+        {{ v if v.startswith('http') else ('https:' ~ v if v.startswith('//') else '') }}
+      {%- else -%}
+        {{ v if v | trim != '' else 'Sem Informação' }}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endmacro %}

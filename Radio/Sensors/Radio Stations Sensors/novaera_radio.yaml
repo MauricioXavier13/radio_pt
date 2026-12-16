@@ -1,112 +1,72 @@
-sensor:
-###Rádio Nova Era###
-   
-  - platform: scrape
-    resource: https://radionovaera.pt/ne-player/soap.php
-    name: Nova Era Artist
-    select: "#martist"
-    value_template: '{{ value }}'
-    
-  - platform: scrape
-    resource: https://radionovaera.pt/ne-player/soap.php
-    name: Nova Era Music
-    select: "#mtitle"
-    value_template: '{{ value }}' 
-    
-  - platform: scrape
-    resource: https://radionovaera.pt/ne-player/schedule/tuesday.php
-    name: Nova Era Show Hours Week
-    select: ".fonts2"
-    value_template: '{{ value.split(" ")[1]}} - {{ value.split(" ")[3]}}'   
-    
-  - platform: scrape
-    resource: https://radionovaera.pt/ne-player/schedule/tuesday.php
-    name: Nova Era Anim Name Week
-    select: ".fonts"
-    value_template: '{{ value }}'
-    
-  - platform: scrape
-    resource: https://radionovaera.pt/ne-player/schedule/saturday.php
-    name: Nova Era Show Hours Saturday
-    select: ".fonts2"
-    value_template: '{{ value.split(" ")[1]}} - {{ value.split(" ")[3]}}'
-    
-  - platform: scrape
-    resource: https://radionovaera.pt/ne-player/schedule/saturday.php
-    name: Nova Era Anim Name Saturday
-    select: ".fonts"
-    value_template: '{{ value}}' 
+# Nova Era (revisto 09/12/2026): o site novo (radionovaera.pt) traz tudo num JSON no
+# atributo data-page do elemento #app (props.radio.music e props.radio.schedule).
+# As páginas antigas ne-player/soap.php e schedule/*.php dão 404.
 
-  - platform: scrape
-    resource: https://radionovaera.pt/ne-player/schedule/sunday.php
-    name: Nova Era Show Hours Sunday
-    select: ".fonts2"
-    value_template: '{{ value.split(" ")[1]}} - {{ value.split(" ")[3]}}'
-    
-  - platform: scrape
-    resource: https://radionovaera.pt/ne-player/schedule/sunday.php
-    name: Nova Era Anim Name Sunday
-    select: ".fonts"
-    value_template: '{{ value}}'
-
-  - platform: template
-    sensors:
-
-      nova_era_anim_name:
+scrape:
+  - resource: https://radionovaera.pt/
+    scan_interval: 60
+    sensor:
+      - name: "Nova Era Artist"
+        select: "#app"
+        attribute: data-page
         value_template: >
-          {% if is_state('sensor.day_of_the_week', 'Saturday') %}
-            {{ states('sensor.nova_era_anim_name_saturday') }}
-          {% elif is_state('sensor.day_of_the_week', 'Sunday') %} 
-            {{ states('sensor.nova_era_anim_name_sunday') }}
-          {% else %}
-            {{ states('sensor.nova_era_anim_name_week') }}
-          {% endif %}
-          
-      nova_era_show_name:
+          {% set m = (value | from_json).props.radio.music %}
+          {{ (m.artist if m.artist else 'Sem Informação') | title }}
+
+      - name: "Nova Era Music"
+        select: "#app"
+        attribute: data-page
         value_template: >
-          {% if is_state('sensor.day_of_the_week', 'Saturday') %}
-            {{ states('sensor.nova_era_anim_name_saturday') }}
-          {% elif is_state('sensor.day_of_the_week', 'Sunday') %} 
-            {{ states('sensor.nova_era_anim_name_sunday') }}
-          {% else %}
-            {{ states('sensor.nova_era_anim_name_week') }}
-          {% endif %}          
+          {% set m = (value | from_json).props.radio.music %}
+          {{ (m.title if m.title else 'Sem Informação') | title }}
 
-      nova_era_show_hours:
+      - name: "Nova Era Programa Atual"
+        select: "#app"
+        attribute: data-page
         value_template: >
-          {% if is_state('sensor.day_of_the_week', 'Saturday') %}
-            {{ states('sensor.nova_show_hours_saturday') }}
-          {% elif is_state('sensor.day_of_the_week', 'Sunday') %} 
-            {{ states('sensor.nova_show_hours_sunday') }}
-          {% else %}
-            {{ states('sensor.nova_era_show_hours_week') }}
-          {% endif %}
-          
-      nova_era_album:
+          {% set s = (value | from_json).props.radio.schedule %}
+          {% set k = 'd' ~ now().weekday() ~ 'h' ~ now().hour %}
+          {{ s[k].title if k in s else 'Sem Informação' }}
+
+      - name: "Nova Era Programa Horas"
+        select: "#app"
+        attribute: data-page
         value_template: >
-          Sem Informação       
+          {% set s = (value | from_json).props.radio.schedule %}
+          {% set d = now().weekday() %}
+          {% set h = now().hour %}
+          {% set t = s.get('d' ~ d ~ 'h' ~ h, {}).get('title') %}
+          {% set ns = namespace(a=h, b=h) %}
+          {% for i in range(h - 1, -1, -1) %}
+            {% if ns.a == i + 1 and s.get('d' ~ d ~ 'h' ~ i, {}).get('title') == t %}{% set ns.a = i %}{% endif %}
+          {% endfor %}
+          {% for i in range(h + 1, 24) %}
+            {% if ns.b == i - 1 and s.get('d' ~ d ~ 'h' ~ i, {}).get('title') == t %}{% set ns.b = i %}{% endif %}
+          {% endfor %}
+          {{ ns.a }}h às {{ ns.b + 1 }}h
 
-  - platform: scrape
-    resource: https://radionovaera.pt/ne-player/soap.php
-    name: Nova Era Album Cover
-    select: "title"
-    value_template: >
-      {% if is_state('sensor.nova_era_album_cover', '') %}
-        https://radionovaera.pt/ne-player/ne-default.png 
-      {% else %}
-        https://radionovaera.pt/ne-player/ne-default.png 
-      {% endif %}
+template:
+  - sensor:
+      - name: "Nova Era Anim Name"
+        unique_id: nova_era_anim_name
+        state: "{{ states('sensor.nova_era_programa_atual') }}"
 
-#  - platform: scrape
-#    resource: https://www.radionovaera.pt/
-#    name: Nova Era Album
-#    select: "DB_ALBUM"
-#    value_template: >
-#      https://radionovaera.pt/ne-player/ne-default.png
-      
-  - platform: scrape
-    resource: https://www.radionovaera.pt/programacao/
-    name: Nova Era Radio Name
-    select: ".top-info"
-    value_template: '{{ value }}'
+      - name: "Nova Era Show Name"
+        unique_id: nova_era_show_name
+        state: "{{ states('sensor.nova_era_programa_atual') }}"
 
+      - name: "Nova Era Show Hours"
+        unique_id: nova_era_show_hours
+        state: "{{ states('sensor.nova_era_programa_horas') }}"
+
+      - name: "Nova Era Radio Name"
+        unique_id: nova_era_radio_name_v2
+        state: "Rádio Nova Era"
+
+      - name: "Nova Era Album"
+        unique_id: nova_era_album
+        state: "Sem Informação"
+
+      - name: "Nova Era Album Cover"
+        unique_id: nova_era_album_cover
+        state: "https://radionovaera.pt/favicon.ico"

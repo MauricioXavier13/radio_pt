@@ -1,175 +1,124 @@
+# Scripts "tocar rádio" para a coluna Sala (media_player.googlehome).
+# Troca media_player.googlehome pela entidade da tua coluna (procura e substitui no ficheiro).
+# Volume inicial: 0.2 (20 %). Streams revistos a 09/12/2026 (fonte: radio-browser.info).
 script:
-##################
-### Play Radio ###
-##################
-
-#######################
-### Rádio Comercial ###
-#######################
-
   radio_comercial_sala:
     alias: Rádio Comercial Sala
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.googlehome
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.googlehome
-          media_content_id: http://mcrscast1.mcr.iol.pt/comercial.mp3
-          media_content_type: 'audio/mp4'
-          
-###########
-### RFM ###
-###########
-
+    - action: media_player.volume_set
+      target: {entity_id: media_player.googlehome}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.googlehome}
+      data:
+        media_content_id: "https://stream-icy.bauermedia.pt/comercial.aac"
+        media_content_type: "audio/aac"
   rfm_sala:
     alias: RFM Sala
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.googlehome
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.googlehome
-          media_content_id: https://20863.live.streamtheworld.com/RFM_SC
-          media_content_type: 'audio/mp4'
-          
-###########
-### M80 ###
-###########
-
+    - action: media_player.volume_set
+      target: {entity_id: media_player.googlehome}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.googlehome}
+      data:
+        media_content_id: "https://playerservices.streamtheworld.com/api/livestream-redirect/RFMAAC_SC"
+        media_content_type: "audio/aac"
   m80_sala:
     alias: M80 Sala
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.googlehome
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.googlehome
-          media_content_id: http://mcrscast.mcr.iol.pt/m80
-          media_content_type: 'audio/mp4'
-          
-################
-### Vodafone ###
-################
-
+    - action: media_player.volume_set
+      target: {entity_id: media_player.googlehome}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.googlehome}
+      data:
+        media_content_id: "https://stream-icy.bauermedia.pt/m80.aac"
+        media_content_type: "audio/aac"
   vodafone_sala:
-    alias: Vodafone Sala
+    alias: Batida FM Sala
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.googlehome
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.googlehome
-          media_content_id: http://195.23.102.207/vodafone
-          media_content_type: 'audio/mp4'
-          
-################
-### Nova Era ###
-################
-          
+    - action: media_player.volume_set
+      target: {entity_id: media_player.googlehome}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.googlehome}
+      data:
+        media_content_id: "https://stream-icy.bauermedia.pt/batidafm.aac"
+        media_content_type: "audio/aac"
   nova_era_sala:
     alias: Nova Era Sala
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.googlehome
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.googlehome
-          media_content_id: http://centova.radios.pt:9478/stream/1/
-          media_content_type: 'audio/mp4'
-          
-################
-### Antena 3 ###
-################
-          
+    - action: media_player.volume_set
+      target: {entity_id: media_player.googlehome}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.googlehome}
+      data:
+        media_content_id: "https://centova.radio.com.pt/proxy/478?mp=/stream"
+        media_content_type: "audio/mpeg"
   antena3_sala:
     alias: Antena 3 Sala
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.googlehome
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.googlehome
-          media_content_id: http://radiocast.rtp.pt/antena380a.mp3
-          media_content_type: 'audio/mp4'     
-          
-################
-### Antena 1 ###
-################
-
+    - action: media_player.volume_set
+      target: {entity_id: media_player.googlehome}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.googlehome}
+      data:
+        media_content_id: "https://streaming-live.rtp.pt/liveradio/antena380a/playlist.m3u8"
+        media_content_type: "application/x-mpegURL"
   antena1_sala:
     alias: Antena 1 Sala
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.googlehome
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.googlehome
-          media_content_id: http://radiocast.rtp.pt/antena180a.mp3
-          media_content_type: 'audio/mp4'     
-          
-#################
-### Cidade FM ###
-#################
-
+    - action: media_player.volume_set
+      target: {entity_id: media_player.googlehome}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.googlehome}
+      data:
+        media_content_id: "https://streaming-live.rtp.pt/liveradio/antena180a/playlist.m3u8"
+        media_content_type: "application/x-mpegURL"
   cidadefm_sala:
     alias: Cidade FM Sala
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.googlehome
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.googlehome
-          media_content_id: http://mcrscast.mcr.iol.pt/cidadefm
-          media_content_type: 'audio/mp4'     
-          
-################
-### MegaHits ###
-################
-
+    - action: media_player.volume_set
+      target: {entity_id: media_player.googlehome}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.googlehome}
+      data:
+        media_content_id: "https://stream-icy.bauermedia.pt/cidade.mp3"
+        media_content_type: "audio/mpeg"
   megahits_sala:
-    alias: MegaHits Sala
+    alias: Mega Hits Sala
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.googlehome
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.googlehome
-          media_content_id: http://21313.live.streamtheworld.com/MEGA_HITS.mp3
-          media_content_type: 'audio/mp4'     
-          
-###########
-### TSF ###
-###########
-
+    - action: media_player.volume_set
+      target: {entity_id: media_player.googlehome}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.googlehome}
+      data:
+        media_content_id: "https://playerservices.streamtheworld.com/api/livestream-redirect/MEGA_HITS_SC"
+        media_content_type: "audio/mpeg"
   tsf_sala:
     alias: TSF Sala
+    mode: restart
     sequence:
-      - service: media_player.volume_set
-        data:
-          entity_id: media_player.googlehome
-          volume_level: '0.20'
-      - service: media_player.play_media
-        data_template:
-          entity_id: media_player.googlehome
-          media_content_id: http://tsfdirecto.tsf.pt/tsfdirecto.mp3
-          media_content_type: 'audio/mp4'     
-          
+    - action: media_player.volume_set
+      target: {entity_id: media_player.googlehome}
+      data: {volume_level: 0.2}
+    - action: media_player.play_media
+      target: {entity_id: media_player.googlehome}
+      data:
+        media_content_id: "https://directo.tsf.pt/tsfdirecto.mp3"
+        media_content_type: "audio/mpeg"

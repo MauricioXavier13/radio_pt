@@ -1,97 +1,65 @@
-sensor:
-###Vodafone###
-   
-  - platform: scrape
-    resource: https://vodafone.fm/nowplaying.xml
-    name: Vodafone Artist
-    select: "DB_LEAD_ARTIST_NAME"
-    value_template: >
-      {% if is_state('sensor.vodafone_artist', '') %}
-        Sem Informação
-      {% elif is_state('sensor.vodafone_artist', 'unavailable') %} 
-        Sem Informação
-      {% else %}
-        {{ value }}
-      {% endif %}
-    
-  - platform: scrape
-    resource: https://vodafone.fm/nowplaying.xml
-    name: Vodafone Music
-    select: "DB_SONG_NAME"
-    value_template: >
-      {% if is_state('sensor.vodafone_music', '') %}
-        Sem Informação
-      {% elif is_state('sensor.vodafone_music', 'unavailable') %} 
-        Sem Informação
-      {% else %}
-        {{ value }}
-      {% endif %} 
+# Dados "a tocar" do nowplaying.xml de batida.fm (Bauer Media).
+# 09/12/2026: o XML passou a usar DB_DALET_* (DB_SONG_NAME/DB_LEAD_ARTIST_NAME vêm vazios); Vodafone FM = Batida FM e o XML já não tem o bloco do animador (passou a template estático). Os nomes "Vodafone" ficam para manter as entidades.
 
-  - platform: scrape
-    resource: https://vodafone.fm/nowplaying.xml
-    name: Vodafone Album
-    select: "DB_ALBUM_NAME"
-    value_template: >
-      {% if is_state('sensor.vodafone_album', '') %}
-        Sem Informação
-      {% elif is_state('sensor.vodafone_album', 'unavailable') %} 
-        Sem Informação
-      {% else %}
-        {{ value }}
-      {% endif %}
-    
-  - platform: scrape
-    resource: https://vodafone.fm/nowplaying.xml
-    name: Vodafone Show Name
-    select: "SHOW_NAME"
-    value_template: >
-      {% if is_state('sensor.vodafone_show_name', '') %}
-        Sem Informação
-      {% elif is_state('sensor.vodafone_show_name', 'unavailable') %} 
-        Sem Informação
-      {% else %}
-        {{ value }}
-      {% endif %}
+scrape:
+  - resource: https://batida.fm/nowplaying.xml
+    scan_interval: 30
+    sensor:
+      - name: "Vodafone Artist"
+        select: "DB_DALET_ARTIST_NAME"
+        value_template: >
+          {% if value == "" or value is none %}
+            Sem Informação
+          {% else %}
+            {{ value }}
+          {% endif %}
 
-  - platform: scrape
-    resource: https://vodafone.fm/nowplaying.xml
-    name: Vodafone Rádio Name
-    select: "DB_RADIO_NAME"
-    value_template: >
-      {% if is_state('sensor.vodafone_radio_name', '') %}
-        Sem Informação
-      {% elif is_state('sensor.vodafone_radio_name', 'unavailable') %} 
-        Sem Informação
-      {% else %}
-        {{ value }}
-      {% endif %} 
-    
-  - platform: template
-    sensors:
-      vodafone_show_hours:
-        friendly_name: Vodafone Show Hours
-        value_template: "Sem Informação"
-    
-  - platform: scrape
-    resource: https://vodafone.fm/nowplaying.xml
-    name: Vodafone Anim Name
-    select: "NAME"
-    value_template: >
-      {% if is_state('sensor.vodafone_anim_name', '') %}
-        Sem Informação
-      {% elif is_state('sensor.vodafone_anim_name', 'unavailable') %} 
-        Sem Informação
-      {% else %}
-        {{ value }}
-      {% endif %} 
-    
-  - platform: scrape
-    resource: https://vodafone.fm/nowplaying.xml
-    name: Vodafone Album Cover
-    select: "DB_ALBUM_IMAGE"
-    value_template: >
-      {% if is_state('sensor.vodafone_album_cover', '') %}
-        https://vodafone.fm/images/fbcover.jpg
-      {% else %}
-        https://vodafone.fm/upload/album/{{ value }}
-      {% endif %}
+      - name: "Vodafone Music"
+        select: "DB_DALET_TITLE_NAME"
+        value_template: >
+          {% if value == "" or value is none %}
+            Sem Informação
+          {% else %}
+            {{ value }}
+          {% endif %}
+
+      - name: "Vodafone Album"
+        select: "DB_ALBUM_NAME"
+        value_template: >
+          {% if value == "" or value is none %}
+            Sem Informação
+          {% else %}
+            {{ value }}
+          {% endif %}
+
+      - name: "Vodafone Rádio Name"
+        select: "DB_RADIO_NAME"
+        value_template: >
+          {% if value == "" or value is none %}
+            Batida FM
+          {% else %}
+            {{ value }}
+          {% endif %}
+
+      - name: "Vodafone Album Cover"
+        select: "DB_ALBUM_IMAGE"
+        value_template: >
+          {% if value == "" or value is none %}
+            https://batida.fm/images/fbcover.jpg
+          {% else %}
+            https://batida.fm/upload/album/{{ value }}
+          {% endif %}
+
+template:
+  - sensor:
+      - name: "Vodafone Show Hours"
+        unique_id: vodafone_show_hours
+        state: "Sem Informação"
+
+      - name: "Vodafone Show Name"
+        unique_id: vodafone_show_name_v2
+        state: "Batida FM"
+
+      - name: "Vodafone Anim Name"
+        unique_id: vodafone_anim_name_v2
+        state: "Sem Informação"

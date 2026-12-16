@@ -1,91 +1,72 @@
-sensor:
-###RFM###
+# RFM: música, artista e capa vêm do python_script radio_details_rfm.py
+# (XML rfmOnAir). Animador e programa vêm do site rfm.pt.
 
-  - platform: command_line
-    name: RFM Artist
-    command: "python3 /config/python_scripts/radio_details_rfm.py artist"
-    value_template: >
-      {% if is_state('sensor.rfm_artist', '') %}
-        Sem Informação
-      {% elif is_state('sensor.rfm_artist', 'unknown') %} 
-        Sem Informação
-      {% else %}
-        {{ value }}
-      {% endif %}
-    
-  - platform: command_line
-    name: RFM Music
-    command: "python3 /config/python_scripts/radio_details_rfm.py name"
-    value_template: >
-      {% if is_state('sensor.rfm_music', '') %}
-        Sem Informação
-      {% elif is_state('sensor.rfm_music', 'unknown') %} 
-        Sem Informação
-      {% else %}
-        {{ value }}
-      {% endif %}    
-    
-  - platform: command_line
-    name: RFM Album Cover
-    command: "python3 /config/python_scripts/radio_details_rfm.py capa"
-    value_template: >
-      {% if is_state('sensor.rfm_album_cover', '') %}
-        https://cdnimages01.azureedge.net/rfm/default300x3002255339a_117162246.jpg
-      {% else %}
-        https://cdnimages01.azureedge.net/rfm/{{ value }}
-      {% endif %}    
-      
-  - platform: template
-    sensors:
-      rfm_album:
-        friendly_name: RFM Album
-        value_template: >
-          Sem Informação 
-    
-  - platform: scrape
-    resource: https://rfm.sapo.pt/
-    name: RFM Show Name
-    select: "#marqueeBoxTime2"
-    value_template: >
-      {% if is_state('sensor.rfm_show_name', '') %}
-        Sem Informação
-      {% elif is_state('sensor.rfm_show_name', 'unknown') %} 
-        Sem Informação
-      {% else %}
-        {{ value }}
-      {% endif %}
-    
-  - platform: scrape
-    resource: https://rfm.sapo.pt/
-    name: RFM Show Hours
-    select: ".marqueeBoxTime"
-    value_template: >
-      {% if is_state('sensor.rfm_show_hours', '') %}
-        Sem Informação
-      {% elif is_state('sensor.rfm_show_hours', 'unknown') %} 
-        Sem Informação
-      {% else %}
-        {{ value }}
-      {% endif %}
-   
-    
-  - platform: scrape
-    resource: https://rfm.sapo.pt/
-    name: RFM Anim Name
-    select: ".marqueeBoxAnim"
-    value_template: >
-      {% if is_state('sensor.rfm_anim_name', '') %}
-        Sem Informação
-      {% elif is_state('sensor.rfm_anim_name', 'unknown') %} 
-        Sem Informação
-      {% else %}
-        {{ value }}
-      {% endif %}
+# ---------------------------------------------------------
+# 1. COMMAND LINE (Scripts Python)
+# ---------------------------------------------------------
+command_line:
+  - sensor:
+      name: "RFM Artist"
+      command: "python3 /config/python_scripts/radio_details_rfm.py artist"
+      scan_interval: 60
+      value_template: >
+        {% if value == "" or value is none %}
+          Sem Informação
+        {% else %}
+          {{ value }}
+        {% endif %}
 
-  - platform: scrape
-    resource: https://rfm.sapo.pt/
-    name: RFM Rádio Name
-    select: "title"
-    value_template: '{{ value }}'
-    
-      
+  - sensor:
+      name: "RFM Music"
+      command: "python3 /config/python_scripts/radio_details_rfm.py name"
+      scan_interval: 60
+      value_template: >
+        {% if value == "" or value is none %}
+          Sem Informação
+        {% else %}
+          {{ value }}
+        {% endif %}
+
+  - sensor:
+      name: "RFM Album Cover"
+      command: "python3 /config/python_scripts/radio_details_rfm.py capa"
+      scan_interval: 60
+      value_template: >
+        {% if value == "" or value is none %}
+          https://cdnimages01.azureedge.net/rfm/default300x3002255339a_117162246.jpg
+        {% else %}
+          https://cdnimages01.azureedge.net/rfm/{{ value }}
+        {% endif %}
+
+# ---------------------------------------------------------
+# 2. SCRAPE
+# ---------------------------------------------------------
+# 09/12/2026: o site passou de rfm.sapo.pt para rfm.pt. A página inicial só
+# mostra "No ar com <ANIMADOR>" (.marqueeBoxAnim); nome do programa e horário
+# já não aparecem no HTML, por isso esses sensores saíram.
+scrape:
+  - resource: https://rfm.pt/
+    scan_interval: 300
+    sensor:
+      - name: "RFM Anim Name"
+        select: ".marqueeBoxAnim"
+        value_template: >-
+          {{ value | trim | title if value | trim != '' else 'Sem Informação' }}
+
+      - name: "RFM Show Name"
+        select: ".marquee-container h3"
+        value_template: >-
+          {{ value | trim if value | trim != '' else 'RFM' }}
+
+# ---------------------------------------------------------
+# 3. TEMPLATE (Sensores lógicos/estáticos)
+# ---------------------------------------------------------
+template:
+  - sensor:
+      - name: "RFM Album"
+        unique_id: rfm_album
+        state: "Sem Informação"
+
+      - name: "RFM Rádio Name"
+        unique_id: rfm_radio_name_v2
+        state: "RFM"

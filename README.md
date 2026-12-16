@@ -2,7 +2,7 @@
 
 Ouve as rádios portuguesas nas colunas Google (Google Home, Nest Mini, grupos de colunas e Nest Hub) a partir do Home Assistant, com um painel que mostra **o que está a tocar** (música, artista e capa) em cada coluna e em cada estação.
 
-> A versão antiga (2022) continua disponível na tag [`v1.0`](../../tree/v1.0).
+> A versão antiga (2022) continua disponível na branch [`v1-antiga`](../../tree/v1-antiga).
 
 **Estações:** Rádio Comercial, Batida FM (ex-Vodafone FM), M80, RFM, Nova Era, Cidade FM, Mega Hits, Antena 1, Antena 2, Antena 3, TSF e Renascença.
 
@@ -164,7 +164,7 @@ icon/                          -> ícones antigos das colunas (não usados na v2
 2. Apaga a vista "Rádio" do dashboard e o ajudante `input_number.speaker_radio`.
 3. Reinicia o Home Assistant.
 
-Para voltar à versão antiga, descarrega a tag [`v1.0`](../../tree/v1.0). Antes de qualquer mudança, faz uma cópia de segurança (Definições > Sistema > Cópias de segurança).
+Para voltar à versão antiga, descarrega a branch [`v1-antiga`](../../tree/v1-antiga). Antes de qualquer mudança, faz uma cópia de segurança (Definições > Sistema > Cópias de segurança).
 
 ## Créditos
 
